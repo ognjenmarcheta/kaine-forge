@@ -45,7 +45,7 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "i18next": "^26.3.4"
+    "i18next": "^26.7.2"
   },
   "devDependencies": {
     "@repo/config": "workspace:*",
