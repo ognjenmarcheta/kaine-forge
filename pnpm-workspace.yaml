@@ -17,12 +17,12 @@ catalog:
   # to a new workspace that pulls in react-native or expo.
   "@babel/core": "^7.29.13"
   # Runtime libraries shared across workspaces
-  better-auth: "^1.7.26"
-  "@better-auth/expo": "1.7.26"
+  better-auth: "^1.7.29"
+  "@better-auth/expo": "1.7.29"
   # Organization-owned API keys (packages/auth, #709). Keep on the better-auth line.
-  "@better-auth/api-key": "1.7.26"
+  "@better-auth/api-key": "1.7.29"
   # WebAuthn passkeys (ADR 0015); same exact pin as the better-auth line it plugs into.
-  "@better-auth/passkey": "1.7.26"
+  "@better-auth/passkey": "1.7.29"
   # The passkey plugin's inferred auth types name it; @repo/auth imports its types for declaration emit (TS2742).
   "@simplewebauthn/server": "^13.3.3"
   dotenv: "^18.0.10"
@@ -37,7 +37,7 @@ catalog:
   # Paddle.js loader for the overlay checkout (apps/web).
   "@paddle/paddle-js": "1.6.6"
   # Postgres job runner (packages/jobs, ADR 0018). Uses DATABASE_URL; no Redis.
-  pg-boss: "^12.38.2"
+  pg-boss: "^12.40.0"
   # Types of the pg driver (packages/db pool; apps/api LISTEN/NOTIFY across replicas, #802).
   "@types/pg": "^8.23.1"
   zod: "^4.6.7"
@@ -50,7 +50,7 @@ catalog:
   "@react-email/render": "^2.3.1"
   # Agent and flow definition files of the agent desk (tooling/desk). Already in the lockfile via vite.
   yaml: "^2.9.1"
-  "@tanstack/react-query": "^5.108.1"
+  "@tanstack/react-query": "^5.108.4"
   # Offline sync (ADR 0020): exact pins, the 1.0 RC set (rc.1.2 and offline-transactions 1.2.0 passed minimumReleaseAge).
   "@tanstack/db": "1.0.0-rc.1.5"
   "@tanstack/react-db": "1.0.0-rc.1.5"
@@ -69,11 +69,11 @@ catalog:
   # Markdown to Word and PowerPoint export (tooling/doc-export). Exact pins: the files are
   # agent output, so a dependency update is a reviewed change. jszip reads them back for --verify,
   # and the API zips data export archives with it.
-  docx: "9.16.0"
+  docx: "9.16.1"
   pptxgenjs: "4.0.1"
   jszip: "^3.10.1"
   # Flow graph of the local agent desk (tooling/desk-ui). Brings zustand ^4 as its own nested dependency.
-  "@xyflow/react": "^13.0.2"
+  "@xyflow/react": "^13.0.3"
   # 3D viewer (packages/ui-3d) and the scenes that use it. Exact pins; upgrade three and
   # @types/three together, since the types track three's release number.
   three: "0.187.0"
@@ -95,10 +95,10 @@ catalog:
   # Tooling
   "@playwright/test": "^1.65.1"
   # In-process Postgres for migration and tenancy tests (packages/db, apps/api).
-  "@electric-sql/pglite": "^0.5.17"
+  "@electric-sql/pglite": "^0.6.0"
   "@tailwindcss/vite": "^4.3.5"
   "@vitejs/plugin-react": "^6.3.0"
-  vite: "^8.3.8"
+  vite: "^8.4.0"
   jsdom: "^31.0.1"
   "@testing-library/dom": "^10.4.2"
   "@testing-library/react": "^16.3.3"
@@ -117,7 +117,7 @@ catalog:
   "@vitest/coverage-v8": "4.1.12"
   "@vitest/ui": "4.1.12"
   prettier: "^3.10.1"
-  "@types/node": "^24.19.2"
+  "@types/node": "^24.19.4"
 
 catalogs:
   # Expo SDK / React Native singleton graph — pin exactly; freezes paths (issue #198).
@@ -159,7 +159,8 @@ overrides:
   # exact pin (10.2.1) became the vulnerable version itself (GHSA-23c5-xmqv-rm74).
   # GHSA-g3hv-75wg-m249 has no fixed 10.x. 11 removes makeRe(), which only the
   # eslint-plugin-import rule no-internal-modules calls; this repo does not enable it.
-  minimatch: "^11.0.1"
+  # 11.0.7 fixes CVE-2026-140008 (quadratic compile time for long wildcard patterns).
+  minimatch: "^11.0.7"
   # GHSA-3g3m-2fjr-6pw4 (fixed 14.0.2, no 11.x or 13.x fix) via expo>@expo/* and
   # vite-plugin-pwa>workbox-build. Both call only glob()/globSync(), which 14 keeps.
   "glob@11": "^14.0.2"
@@ -217,6 +218,10 @@ overrides:
   "js-yaml@4": "^4.3.2" # same advisories + GHSA-2883-xcg3-v3hh via @commitlint/load>cosmiconfig and @changesets/parse
   postcss: "^8.5.18" # GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849 via vite and tailwindcss 3
   "rollup@4": "^4.59.0" # GHSA-mw96-cpmx-2vgc via vite-plugin-pwa>workbox-build
+  # Trivy HIGH/CRITICAL in the API image. Selector `pkg@7` keeps the floor inside the
+  # major the dependents expect.
+  "cross-spawn@7": "^7.1.0" # CVE-2026-137199, CVE-2026-137198 (Windows command and argument injection)
+  "ws@7": "^7.5.14" # CVE-2026-140009; ws 8 is already on the fixed 8.23.0
   # Keep better-auth/expo peers on the Expo SDK 55 line (not random major peers).
   expo-constants: "~55.0.17"
   expo-linking: "~55.0.16" # same Expo SDK 55 line

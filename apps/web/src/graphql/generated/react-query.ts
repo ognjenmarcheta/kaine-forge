@@ -1,11 +1,11 @@
+import { DocumentTypeDecoration } from "@graphql-typed-document-node/core";
+import { useQuery, useMutation, UseQueryOptions, UseMutationOptions } from "@tanstack/react-query";
+import { useGraphqlFetcher } from "../../lib/graphql-codegen-fetcher";
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> =
   T | { [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never };
-import { DocumentTypeDecoration } from "@graphql-typed-document-node/core";
-import { useQuery, useMutation, UseQueryOptions, UseMutationOptions } from "@tanstack/react-query";
-import { useGraphqlFetcher } from "../../lib/graphql-codegen-fetcher";
 export type AttachmentEntityType = "general" | "todo";
 
 export type AuditAction =

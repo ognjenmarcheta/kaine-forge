@@ -46,7 +46,7 @@
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@repo/theme": "workspace:*",
-    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-form": "^1.33.6",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cmdk": "catalog:",
@@ -55,7 +55,7 @@
     "lucide-react": "catalog:",
     "radix-ui": "^1.8.1",
     "react": "catalog:",
-    "recharts": "3.11.0",
+    "recharts": "3.11.1",
     "sonner": "catalog:",
     "tailwind-merge": "catalog:"
   },
