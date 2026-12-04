@@ -159,7 +159,8 @@ overrides:
   # exact pin (10.2.1) became the vulnerable version itself (GHSA-23c5-xmqv-rm74).
   # GHSA-g3hv-75wg-m249 has no fixed 10.x. 11 removes makeRe(), which only the
   # eslint-plugin-import rule no-internal-modules calls; this repo does not enable it.
-  minimatch: "^11.0.1"
+  # 11.0.7 fixes CVE-2026-140008 (quadratic compile time for long wildcard patterns).
+  minimatch: "^11.0.7"
   # GHSA-3g3m-2fjr-6pw4 (fixed 14.0.2, no 11.x or 13.x fix) via expo>@expo/* and
   # vite-plugin-pwa>workbox-build. Both call only glob()/globSync(), which 14 keeps.
   "glob@11": "^14.0.2"
@@ -217,6 +218,10 @@ overrides:
   "js-yaml@4": "^4.3.2" # same advisories + GHSA-2883-xcg3-v3hh via @commitlint/load>cosmiconfig and @changesets/parse
   postcss: "^8.5.18" # GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849 via vite and tailwindcss 3
   "rollup@4": "^4.59.0" # GHSA-mw96-cpmx-2vgc via vite-plugin-pwa>workbox-build
+  # Trivy HIGH/CRITICAL in the API image. Selector `pkg@7` keeps the floor inside the
+  # major the dependents expect.
+  "cross-spawn@7": "^7.1.0" # CVE-2026-137199, CVE-2026-137198 (Windows command and argument injection)
+  "ws@7": "^7.5.14" # CVE-2026-140009; ws 8 is already on the fixed 8.23.0
   # Keep better-auth/expo peers on the Expo SDK 55 line (not random major peers).
   expo-constants: "~55.0.17"
   expo-linking: "~55.0.16" # same Expo SDK 55 line
