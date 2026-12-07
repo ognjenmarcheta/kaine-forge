@@ -21,8 +21,8 @@
     "schema:generate": "node --import tsx src/schema/generate-schema.ts"
   },
   "dependencies": {
-    "@ai-sdk/deepseek": "^3.0.91",
-    "@ai-sdk/openai": "^4.0.125",
+    "@ai-sdk/deepseek": "^3.0.94",
+    "@ai-sdk/openai": "^4.0.129",
     "@graphql-yoga/plugin-csrf-prevention": "^4.1.1",
     "@repo/auth": "workspace:*",
     "@repo/billing": "workspace:*",
@@ -34,7 +34,7 @@
     "@repo/storage": "workspace:*",
     "@repo/theme": "workspace:*",
     "@repo/translation": "workspace:*",
-    "ai": "^7.0.183",
+    "ai": "^7.1.0",
     "better-auth": "catalog:",
     "dataloader": "^2.2.3",
     "dotenv": "catalog:",
@@ -43,8 +43,8 @@
     "graphql-ws": "catalog:",
     "graphql-yoga": "^6.1.1",
     "jszip": "catalog:",
-    "sharp": "^0.35.5",
-    "ws": "^8.23.0",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.1",
     "zod": "catalog:"
   },
   "devDependencies": {
