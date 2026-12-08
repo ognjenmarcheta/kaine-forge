@@ -264,7 +264,8 @@ injected-surface construction above to measure the description alone.
    desk's skill evidence: a `Skill` call, or a read of the skill's file
    (`skills/<name>/SKILL.md` or the canonical `.ai/skills/<name>.md`). Count a
    read only when it reaches the instructions. A read that stops at the
-   frontmatter is an index lookup, not a load. Run each
+   frontmatter is an index lookup, not a load. A denied call delivers nothing:
+   count only a call that succeeded. Run each
    trial to the agent's final reply, because the guide lets some skills load
    late (`kaine-explain` loads before a substantive final reply). Stop a trial
    early only after the skill under test has loaded. The choice of skill is the
