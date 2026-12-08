@@ -706,7 +706,12 @@ const runAgentStageOnce = async <T>(
     } catch (error) {
       context.owner.disarm();
       await pidRecorded;
-      await context.patch({ activeProcess: null });
+      // Runs stopped by a steer before this one still cost money.
+      const steeredCost = earlier.reduce((sum, run) => sum + (run.costUsd ?? 0), 0);
+      await context.patch({
+        activeProcess: null,
+        ...(steeredCost > 0 ? { spentUsd: (state.spentUsd ?? 0) + steeredCost } : {})
+      });
       return stop(`The ${provider} runner failed before it returned a result: ${message(error)}`);
     }
     const owner = context.owner.disarm();
@@ -953,8 +958,9 @@ const withEarlierRuns = <T>(
 
 /** What is left of the issue's cap, in whole cents, or `undefined` when less than a cent is left. */
 const remainingBudget = (cap: number, spentUsd: number): number | undefined => {
-  const remaining = Math.floor((cap - spentUsd) * 100) / 100;
-  return remaining < 0.01 ? undefined : remaining;
+  // Round away float noise first (5 - 4.99 is 0.00999...), then drop any part of a cent.
+  const cents = Math.floor(Math.round((cap - spentUsd) * 10_000) / 100);
+  return cents < 1 ? undefined : cents / 100;
 };
 
 const budgetReason = (cap: number): string =>

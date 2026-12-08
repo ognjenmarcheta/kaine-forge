@@ -148,6 +148,28 @@ describe("steer", () => {
     expect(state.history.at(-1)).toMatchObject({ code: "budget" });
   });
 
+  it("counts the stopped run's cost when the steered run fails to start", async () => {
+    env = await createPipelineEnv({
+      config: { maxIssueCostUsd: 10 },
+      steps: [
+        { ...planStep(), costUsd: 1 },
+        { ...heldBuild, costUsd: 2 },
+        {
+          ...buildStep(),
+          effect: () => {
+            throw new Error("the runner broke");
+          }
+        }
+      ]
+    });
+    const { approving } = await runningAt(env, "builder");
+
+    await env.pipeline.steer(ISSUE, "Reuse the CSV helper.");
+
+    expect(await approving).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(await stateOf(env)).toMatchObject({ spentUsd: 3 });
+  });
+
   it("refuses when no agent of the issue runs, and changes nothing", async () => {
     const e = await open([planStep()]);
     await e.pipeline.start(ISSUE, { override: false });
