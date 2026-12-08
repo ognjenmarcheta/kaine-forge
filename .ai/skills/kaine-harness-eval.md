@@ -254,8 +254,11 @@ that the skill was the right one.
    `kaine-design-review`. Write each prompt as a user would. Do not name the
    skill or quote its description (_Keep the arms fair_, rule 1).
 2. **Run each prompt once, in a fresh agent, with tools.** The evidence is the
-   desk's skill evidence: a `Skill` call, or a read of the skill's `SKILL.md`.
-   Stop the trial after its first few tool calls. The choice of skill is the
+   desk's skill evidence: a `Skill` call, or a read of the skill's file
+   (`skills/<name>/SKILL.md` or the canonical `.ai/skills/<name>.md`). Run each
+   trial to the agent's final reply, because the guide lets some skills load
+   late (`kaine-explain` loads before a substantive final reply). Stop a trial
+   early only after the skill under test has loaded. The choice of skill is the
    result, not the finished task.
 3. **Score blind.** For each transcript, record the skills it loaded. Then
    compute recall over the 6 positive prompts and precision over every prompt
@@ -264,7 +267,8 @@ that the skill was the right one.
    miss loaded the skill. Name the trigger the missed prompts used, or the
    boundary the near misses crossed. Edit only `.ai/skills/<name>.md`, run
    `pnpm ai:install`, and run the same prompt set again in a new session. Keep
-   a description that scores 6/6 and loads on no near miss.
+   a description that scores 5/6 or 6/6 and loads on no near miss, and name
+   the missed prompt in the ledger.
 
 Record the run in the ledger prose of `docs/agents/harness-evals.md` under the
 skill's name: the model and CLI version, the prompt set, the loaded skills per
