@@ -225,6 +225,7 @@ export type StatePatch = Partial<
     | "approvedCommands"
     | "pauseRequested"
     | "pausedAt"
+    | "spentUsd"
   >
 >;
 

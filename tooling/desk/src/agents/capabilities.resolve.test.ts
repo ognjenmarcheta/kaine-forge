@@ -290,6 +290,39 @@ describe("resolveCapabilities", () => {
     ).toBe("codex-workspace-write");
   });
 
+  it("names the lethal trifecta in the receipt when a loaded MCP server sends data out", () => {
+    const trifecta = (notes: readonly string[]) =>
+      notes.filter((note) => note.startsWith("Lethal trifecta"));
+
+    expect(trifecta(resolve({ preset: "read-only", mcp: ["serena"], skills: [] }).notes)).toEqual(
+      []
+    );
+    expect(
+      trifecta(resolve({ preset: "read-only", mcp: ["serena", "context7"], skills: [] }).notes)
+    ).toEqual([
+      "Lethal trifecta: the run reads private files and untrusted issue text, and context7 sends query text to context7.com (reported, not refused)"
+    ]);
+    const codex = resolve(
+      { preset: "read-only", mcp: ["context7"], skills: [] },
+      { provider: "codex" }
+    );
+    expect(trifecta(codex.notes)).toEqual([]);
+    const unknown = resolveCapabilities({
+      agent: {
+        capabilities: { preset: "read-only", mcp: ["search-anything"], skills: [], tools: [] }
+      },
+      provider: "claude",
+      model: null,
+      policy: { denies: [] },
+      installed: { mcp: ["search-anything"], skills: [] },
+      isolation: "host"
+    });
+    expect(unknown.mcp).toEqual(["search-anything"]);
+    expect(trifecta(unknown.notes)).toEqual([
+      "Lethal trifecta: the run reads private files and untrusted issue text, and search-anything has an unknown egress (reported, not refused)"
+    ]);
+  });
+
   it("gives OpenCode the Claude rule lists on the host, but no MCP server", () => {
     const options = { provider: "opencode" as const };
     const reviewer = resolve(

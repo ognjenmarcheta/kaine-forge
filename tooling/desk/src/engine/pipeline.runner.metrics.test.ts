@@ -278,3 +278,33 @@ describe("lesson records", () => {
     expect(records[0]?.detail).toBe("CSV only, please.");
   });
 });
+
+describe("issue cost cap", () => {
+  it("gives each Claude run the rest of the cap and stops the issue once it is spent", async () => {
+    const e = await open({
+      config: { maxIssueCostUsd: 5 },
+      steps: [
+        { role: "planner", output: planOutput(), costUsd: 3 },
+        {
+          role: "builder",
+          failure: { kind: "no-result", message: "error_max_budget_usd" },
+          costUsd: 2
+        }
+      ]
+    });
+    await e.pipeline.start(ISSUE, { override: false });
+
+    const stopped = await e.pipeline.approvePlan(ISSUE);
+
+    expect(stopped).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(e.runner.requests.map((request) => request.maxBudgetUsd)).toEqual([5, 2]);
+    const state = await stateOf(e);
+    expect(state).toMatchObject({ stage: "needs-you", resumeStage: "build", spentUsd: 5 });
+    expect(state.history.at(-1)).toMatchObject({ code: "budget" });
+
+    const again = await e.pipeline.continueFrom(ISSUE);
+
+    expect(again).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(e.runner.requests).toHaveLength(2);
+  });
+});

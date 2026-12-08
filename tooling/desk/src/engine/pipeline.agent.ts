@@ -303,6 +303,8 @@ export type AgentStageResult<T> =
       readonly takenOver?: { readonly sessionId: string | null } | undefined;
       /** No agent CLI can run the step. */
       readonly noProvider?: true;
+      /** The issue spent `maxIssueCostUsd`. */
+      readonly budget?: true;
     };
 
 const message = (error: unknown): string =>
@@ -433,7 +435,8 @@ export const agentStep =
         : {
             kind: "needs-you",
             reason: run.reason,
-            ...(run.noProvider === true ? { code: "no-provider" as const } : {})
+            ...(run.noProvider === true ? { code: "no-provider" as const } : {}),
+            ...(run.budget === true ? { code: "budget" as const } : {})
           };
     }
     const outcome = await spec.finish(context, step, agent, run);
@@ -520,6 +523,13 @@ const runAgentStageOnce = async <T>(
   const baseSha = input.checkout?.base ?? state.baseSha;
   if (worktree === null || baseSha === null || baseSha === undefined) {
     return stop(`The ${name} cannot run: setup has not recorded a worktree and a base commit.`);
+  }
+
+  // The cap is per issue: with nothing left, Continue starts no paid run.
+  const cap = deps.config.maxIssueCostUsd;
+  const remaining = cap === undefined ? undefined : remainingBudget(cap, state.spentUsd ?? 0);
+  if (cap !== undefined && remaining === undefined) {
+    return { ok: false, reason: budgetReason(cap), aborted: false, budget: true };
   }
 
   const choice = await chooseRun(deps, role, agent, !input.readOnly);
@@ -628,6 +638,8 @@ const runAgentStageOnce = async <T>(
         (agent?.timeoutMinutes === undefined
           ? DEFAULT_TIMEOUTS_MS[role]
           : agent.timeoutMinutes * 60_000),
+      // Only Claude can stop itself at a dollar amount. Other runs count once they end.
+      maxBudgetUsd: provider === "claude" ? remaining : undefined,
       skills,
       skillMode: "invoke",
       allowCodexBuilder: deps.providers?.allowCodexBuilder() ?? deps.config.allowCodexBuilder,
@@ -724,7 +736,12 @@ const runAgentStageOnce = async <T>(
   }
   outcome = withEarlierRuns(outcome, earlier);
   await pidRecorded;
-  await context.patch({ activeProcess: null });
+  // A failed run still cost money: count it, so Continue gets only the rest of the cap.
+  const runCost =
+    earlier.reduce((sum, run) => sum + (run.costUsd ?? 0), 0) +
+    ((outcome.ok ? outcome.result.costUsd : outcome.partial.costUsd) ?? 0);
+  const spentUsd = (context.state().spentUsd ?? 0) + runCost;
+  await context.patch({ activeProcess: null, ...(runCost > 0 ? { spentUsd } : {}) });
   // A cancel by the engineer wins over a stuck stop that raced it.
   const stuckStopped = stuckReason !== null && !outcome.ok && !signal.aborted;
   observed.run = {
@@ -797,6 +814,9 @@ const runAgentStageOnce = async <T>(
     };
   }
   if (!outcome.ok) {
+    if (cap !== undefined && remainingBudget(cap, spentUsd) === undefined) {
+      return { ok: false, reason: budgetReason(cap), aborted: false, budget: true };
+    }
     // The stuck reason leads: the desk shows the first sentence of a reason.
     return stop(stuckStopped ? failureText(outcome.failure) : failureReason(name, outcome.failure));
   }
@@ -910,6 +930,15 @@ const withEarlierRuns = <T>(
         }
       };
 };
+
+/** What is left of the issue's cap, in whole cents, or `undefined` when less than a cent is left. */
+const remainingBudget = (cap: number, spentUsd: number): number | undefined => {
+  const remaining = Math.floor((cap - spentUsd) * 100) / 100;
+  return remaining < 0.01 ? undefined : remaining;
+};
+
+const budgetReason = (cap: number): string =>
+  `The issue has spent its $${cap} budget (maxIssueCostUsd). Raise maxIssueCostUsd in the desk config to go on, or cancel the issue.`;
 
 const failureReason = (name: string, failure: AgentFailure): string => {
   const text = describeFailure(failure);

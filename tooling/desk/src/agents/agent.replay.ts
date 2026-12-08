@@ -94,7 +94,14 @@ export const createReplayRunner = (steps: readonly ReplayStep[]): ReplayRunner =
         step?.sessionId ?? request.resumeSessionId ?? `replay-session-${++sessions}`;
       const trace = step?.trace ?? [];
       const denials = step?.denials ?? [];
-      const partial = { trace, sessionId, denials, resolvedModel: step?.resolvedModel };
+      // A run that ends with a result line reports its cost even when it failed (a spent budget).
+      const partial = {
+        trace,
+        sessionId,
+        denials,
+        resolvedModel: step?.resolvedModel,
+        costUsd: step?.costUsd
+      };
       for (const event of trace) request.onEvent?.(event);
 
       if (step === undefined) {

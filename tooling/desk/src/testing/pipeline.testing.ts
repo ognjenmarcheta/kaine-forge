@@ -67,6 +67,8 @@ export interface ScriptedStep {
   readonly sessionId?: string;
   /** The model the run reports, as a Claude run does. */
   readonly resolvedModel?: string;
+  /** What the run reports it cost, on a result or on a failure. */
+  readonly costUsd?: number;
   /** The pid the step reports through `onSpawn`, as a real runner does after it starts a process. */
   readonly pid?: number;
   /** The step waits for this promise before it answers. For concurrency tests. */
@@ -163,6 +165,7 @@ export const createScriptedRunner = (steps: readonly ScriptedStep[]): ScriptedRu
             ...(output === undefined ? {} : { structured: jsonValueSchema.parse(output) }),
             ...(step.sessionId === undefined ? {} : { sessionId: step.sessionId }),
             ...(step.resolvedModel === undefined ? {} : { resolvedModel: step.resolvedModel }),
+            ...(step.costUsd === undefined ? {} : { costUsd: step.costUsd }),
             trace: step.trace ?? skillCalls(request.skills),
             ...(step.denials === undefined ? {} : { denials: step.denials })
           }
