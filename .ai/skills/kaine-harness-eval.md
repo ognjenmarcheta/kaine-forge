@@ -1,6 +1,6 @@
 ---
 name: kaine-harness-eval
-description: Measure whether a specific guide or agent-definition rule actually changes agent output, record the verdict in the harness-eval ledger, and choose a better wording for a rule marked tighten.
+description: Measure whether a specific guide or agent-definition rule actually changes agent output, or whether a skill description makes agents load the skill when they should, record the verdict in the harness-eval ledger, and choose a better wording for a rule marked tighten.
 argument-hint: the rule to measure, or "next" to take the first unmeasured one
 ---
 
@@ -236,6 +236,42 @@ procedure to choose the new wording before you pay for a full run.
   choice in the ledger prose above the block.
 - **Adopt.** Edit only the canonical `.ai/` source, run `pnpm ai:install`, and
   follow workflow step 9.
+
+## Skill activation: precision and recall
+
+A skill works only when an agent loads it. The agent chooses from the skill's
+`description` alone, so the description is a rule too. Measure it when a skill
+is loaded for work it does not cover, or is skipped for work it does. Two
+numbers describe it: **recall** (of the prompts that need the skill, the part
+that loaded it) and **precision** (of the prompts that loaded it, the part that
+needed it). The desk checks only that a run loaded _a_ skill. It does not check
+that the skill was the right one.
+
+1. **Write the prompt set before any trial.** Write 6 prompts that need the
+   skill and 6 near misses that a neighbouring skill or no skill owns. Take
+   the near misses from the skills whose descriptions overlap, for example
+   `kaine-review` against `kaine-simplify`, or `kaine-audit-ui` against
+   `kaine-design-review`. Write each prompt as a user would. Do not name the
+   skill or quote its description (_Keep the arms fair_, rule 1).
+2. **Run each prompt once, in a fresh agent, with tools.** The evidence is the
+   desk's skill evidence: a `Skill` call, or a read of the skill's `SKILL.md`.
+   Stop the trial after its first few tool calls. The choice of skill is the
+   result, not the finished task.
+3. **Score blind.** For each transcript, record the skills it loaded. Then
+   compute recall over the 6 positive prompts and precision over every prompt
+   that loaded the skill.
+4. **Act.** Rewrite the description when recall is below 5/6, or when a near
+   miss loaded the skill. Name the trigger the missed prompts used, or the
+   boundary the near misses crossed. Edit only `.ai/skills/<name>.md`, run
+   `pnpm ai:install`, and run the same prompt set again in a new session. Keep
+   a description that scores 6/6 and loads on no near miss.
+
+Record the run in the ledger prose of `docs/agents/harness-evals.md` under the
+skill's name: the model and CLI version, the prompt set, the loaded skills per
+prompt, both numbers, and the description you changed. A description longer
+than the old one adds words to the skill index in `AGENTS.md`, which
+`.ai/context-budget.json` caps. With 6 prompts per side, the numbers find only
+a description that fails often.
 
 ## Which rules are worth measuring
 
