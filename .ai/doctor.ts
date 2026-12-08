@@ -11,6 +11,7 @@ import {
   discoverAgentDefinitions,
   discoverSkills,
   lintAgentDefinitionsDir,
+  lintContextBudget,
   lintDomainKnowledgeInfra,
   lintGuideSkillList,
   type LintIssue,
@@ -82,7 +83,8 @@ const main = (): void => {
         readGuideSource(),
         skills.map((skill) => skill.name)
       ),
-      ...lintDomainKnowledgeInfra()
+      ...lintDomainKnowledgeInfra(),
+      ...lintContextBudget()
     );
     lintErrors = lintIssues.filter((issue) => issue.level === "error");
   }

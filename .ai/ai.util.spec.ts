@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  checkContextBudget,
   checkSerenaProjectSemantics,
   claudePermissionEntries,
   opencodePermissionEntries,
@@ -1226,5 +1227,20 @@ describe("renderGrokPreToolUseHook", () => {
     expect(parsed.hooks.PreToolUse[0]?.matcher).toBe(".*");
     expect(parsed.hooks.PreToolUse[0]?.hooks[0]?.command).toContain("pre-tool-use.mjs");
     expect(parsed.hooks.PreToolUse[0]?.hooks[0]?.command).toContain("--agent grok");
+  });
+});
+
+describe("checkContextBudget", () => {
+  const issue = (level: "error" | "warning", message: string) =>
+    expect.objectContaining({ level, message: expect.stringContaining(message) });
+
+  it.each([
+    { words: 101, expected: [issue("error", "101 words, over its context budget of 100")] },
+    { words: 100, expected: [] },
+    { words: 95, expected: [] },
+    { words: 94, expected: [issue("warning", "lower its budget from 100")] },
+    { words: null, expected: [issue("error", "AGENTS.md has a budget but does not exist")] }
+  ])("reports $words words against a budget of 100", ({ words, expected }) => {
+    expect(checkContextBudget({ "AGENTS.md": 100 }, { "AGENTS.md": words })).toEqual(expected);
   });
 });
