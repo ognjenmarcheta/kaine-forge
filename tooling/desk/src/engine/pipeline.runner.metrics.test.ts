@@ -321,4 +321,16 @@ describe("issue cost cap", () => {
 
     expect(e.runner.requests.map((request) => request.maxBudgetUsd)).toEqual([5, 0.01]);
   });
+
+  it("starts no run on a cap just below one cent", async () => {
+    const e = await open({
+      config: { maxIssueCostUsd: 0.00996 },
+      steps: [{ role: "planner", output: planOutput() }]
+    });
+
+    const started = await e.pipeline.start(ISSUE, { override: false });
+
+    expect(started).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(e.runner.requests).toHaveLength(0);
+  });
 });

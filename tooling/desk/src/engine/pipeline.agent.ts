@@ -958,8 +958,9 @@ const withEarlierRuns = <T>(
 
 /** What is left of the issue's cap, in whole cents, or `undefined` when less than a cent is left. */
 const remainingBudget = (cap: number, spentUsd: number): number | undefined => {
-  // Round away float noise first (5 - 4.99 is 0.00999...), then drop any part of a cent.
-  const cents = Math.floor(Math.round((cap - spentUsd) * 10_000) / 100);
+  // Round away float noise (5 - 4.99 is 0.00999...) at a millionth of a cent, far below any
+  // real amount, then drop any part of a cent: $0.00996 must stay below one cent.
+  const cents = Math.floor(Math.round((cap - spentUsd) * 100_000_000) / 1_000_000);
   return cents < 1 ? undefined : cents / 100;
 };
 
