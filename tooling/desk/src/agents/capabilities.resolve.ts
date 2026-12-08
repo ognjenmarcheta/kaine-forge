@@ -98,7 +98,7 @@ const MCP_EGRESS: ReadonlyMap<string, string | null> = new Map([
   ["serena", null],
   ["filesystem", null],
   ["graphify", null],
-  ["gitbutler", null],
+  ["gitbutler", "queries GitHub for pull request and CI state"],
   ["context7", "sends query text to context7.com"],
   ["better-auth", "sends query text to mcp.better-auth.com"],
   ["firecrawl", "fetches any URL"],

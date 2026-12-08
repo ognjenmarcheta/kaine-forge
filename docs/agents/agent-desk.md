@@ -440,8 +440,9 @@ skills into the **capability profile** of a run. These rules always hold:
 - Every agent run reads private files and untrusted issue or PR text. An MCP server that sends
   data out completes the **lethal trifecta** (private data, untrusted input, an outbound
   channel). The resolver tags each server of `.ai/mcp.json` by what it sends out (`MCP_EGRESS`:
-  `context7` and `better-auth` send query text to their hosts; `playwright`, `chrome-devtools`,
-  and `firecrawl` open any URL; `serena`, `filesystem`, `graphify`, and `gitbutler` stay local).
+  `context7` and `better-auth` send query text to their hosts; `gitbutler` queries GitHub for
+  pull request and CI state; `playwright`, `chrome-devtools`, and `firecrawl` open any URL;
+  `serena`, `filesystem`, and `graphify` stay local).
   A server without a tag counts as outbound. When a run loads an outbound server, its profile
   notes say so and name the server. The desk reports this and refuses nothing. The extra tools
   of the fixed catalog write only inside the repository and send nothing out.
@@ -1136,13 +1137,15 @@ defaults. A file that exists but is invalid is an error. Fields are listed in
   Claude for intake, planner, and builder, and Codex for the reviewer. See "Providers".
 - `allowCodexBuilder` (default `false`) lets Codex change code: a Codex builder, and a screen or
   component job on Codex. Setup's **Allow Codex to build** fix sets it.
-- `maxIssueCostUsd` (no default: no cap) is a hard cap in dollars on the agent runs of one issue.
-  The issue state counts `spentUsd` from the cost each run reports, failed runs included. Each
-  Claude run gets the rest of the cap as `--max-budget-usd`. When less than one cent is left, no
-  agent run starts, and the issue stops in `needs-you` with the code `budget`. `continue` stops
-  again until you raise the cap (restart a running `pnpm desk:run` so it reads the new config). Codex reports no cost, so its runs do not count. OpenCode reports
-  a cost but cannot stop itself, so its run counts when it ends. Loop limits bound the number of
-  runs; this cap bounds what they cost.
+- `maxIssueCostUsd` (no default: no cap) is a cap in dollars on the agent runs of one issue. It is
+  hard only for Claude runs. The issue state counts `spentUsd` from the cost each run reports,
+  failed and steered runs included. Each Claude run gets the rest of the cap as
+  `--max-budget-usd`. When less than one cent is left, no agent run starts, and the issue stops in
+  `needs-you` with the code `budget`. `continue` stops again until you raise the cap (restart a
+  running `pnpm desk:run` so it reads the new config). Codex reports no cost, so its runs do not
+  count. OpenCode gets no per-run budget: one OpenCode run can spend past the rest of the cap, and
+  its cost counts only when it ends. Loop limits bound the number of runs; this cap bounds what
+  they cost.
 
 ### Providers
 
