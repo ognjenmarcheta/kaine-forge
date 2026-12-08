@@ -268,7 +268,9 @@ export const createDockerAgentRunner = (
       return failure(`The agent finished, but the Docker transfer failed. ${problems.join(" ")}`, {
         trace: outcome.result.trace,
         sessionId: outcome.result.sessionId,
-        denials: outcome.result.denials
+        denials: outcome.result.denials,
+        // The run finished and cost money: the issue's cap counts it.
+        costUsd: outcome.result.costUsd
       });
     }
     if (outcome.failure.kind !== "process-error") return outcome;
