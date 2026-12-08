@@ -247,6 +247,13 @@ that loaded it) and **precision** (of the prompts that loaded it, the part that
 needed it). The desk checks only that a run loaded _a_ skill. It does not check
 that the skill was the right one.
 
+The guide requires some skills by rule, whatever their description says:
+`kaine-test` before test work, `kaine-explain` before a substantive final
+reply, `kaine-write-plan` for plans, and `kaine-summarize-work` before a
+handoff. For these, recall measures the rule and the description together.
+Say so in the ledger, or strip the rule from the guide with the
+injected-surface construction above to measure the description alone.
+
 1. **Write the prompt set before any trial.** Write 6 prompts that need the
    skill and 6 near misses that a neighbouring skill or no skill owns. Take
    the near misses from the skills whose descriptions overlap, for example
@@ -255,14 +262,17 @@ that the skill was the right one.
    skill or quote its description (_Keep the arms fair_, rule 1).
 2. **Run each prompt once, in a fresh agent, with tools.** The evidence is the
    desk's skill evidence: a `Skill` call, or a read of the skill's file
-   (`skills/<name>/SKILL.md` or the canonical `.ai/skills/<name>.md`). Run each
+   (`skills/<name>/SKILL.md` or the canonical `.ai/skills/<name>.md`). Count a
+   read only when it reaches the instructions. A read that stops at the
+   frontmatter is an index lookup, not a load. Run each
    trial to the agent's final reply, because the guide lets some skills load
    late (`kaine-explain` loads before a substantive final reply). Stop a trial
    early only after the skill under test has loaded. The choice of skill is the
    result, not the finished task.
 3. **Score blind.** For each transcript, record the skills it loaded. Then
    compute recall over the 6 positive prompts and precision over every prompt
-   that loaded the skill.
+   that loaded the skill. When no trial loaded the skill, precision is
+   undefined: record it as `n/a`, beside recall `0/6`.
 4. **Act.** Rewrite the description when recall is below 5/6, or when a near
    miss loaded the skill. Name the trigger the missed prompts used, or the
    boundary the near misses crossed. Edit only `.ai/skills/<name>.md`, run
