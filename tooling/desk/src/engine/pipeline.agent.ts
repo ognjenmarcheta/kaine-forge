@@ -682,6 +682,7 @@ const runAgentStageOnce = async <T>(
   let attempt = request;
   const earlier: AgentRunPartial[] = [];
   let takenOver = false;
+  let budgetSpent = false;
   for (;;) {
     const ownerStop = context.owner.arm();
     const current: AgentRunRequest<T> = {
@@ -725,9 +726,22 @@ const runAgentStageOnce = async <T>(
       takenOver = true;
       break;
     }
+    // The stopped run may already have spent money: a steer starts no run past the cap.
+    const steeredSpent =
+      (state.spentUsd ?? 0) +
+      [...earlier, outcome.partial].reduce((sum, run) => sum + (run.costUsd ?? 0), 0);
+    const left = cap === undefined ? undefined : remainingBudget(cap, steeredSpent);
+    if (cap !== undefined && left === undefined) {
+      context.log(`${name}: the owner's note is dropped, the issue's budget is spent.`);
+      budgetSpent = true;
+      break;
+    }
     earlier.push(outcome.partial);
     stuck = createStuckDetector();
-    attempt = steeredRequest(request, outcome.partial.sessionId, owner.note);
+    attempt = {
+      ...steeredRequest(request, outcome.partial.sessionId, owner.note),
+      maxBudgetUsd: provider === "claude" ? left : undefined
+    };
     context.log(
       outcome.partial.sessionId === null
         ? `${name}: starts again with the owner's note.`
@@ -768,7 +782,13 @@ const runAgentStageOnce = async <T>(
     runSummary(role, provider, outcome)
   );
 
-  if (!outcome.ok && outcome.failure.kind === "aborted" && !stuckStopped && !takenOver)
+  if (
+    !outcome.ok &&
+    outcome.failure.kind === "aborted" &&
+    !stuckStopped &&
+    !takenOver &&
+    !budgetSpent
+  )
     return stop(describeFailure(outcome.failure), true);
 
   // 4. The invariants. They hold whether the run succeeded or not.

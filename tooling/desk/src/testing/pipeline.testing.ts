@@ -155,7 +155,13 @@ export const createScriptedRunner = (steps: readonly ScriptedStep[]): ScriptedRu
           return {
             ok: false,
             failure: { kind: "aborted" },
-            partial: { trace: [], sessionId: step.sessionId ?? null, denials: [] }
+            partial: {
+              trace: [],
+              sessionId: step.sessionId ?? null,
+              denials: [],
+              // A run stopped after its result line has already reported its cost.
+              ...(step.costUsd === undefined ? {} : { costUsd: step.costUsd })
+            }
           };
         }
         const output = step.outputFor === undefined ? step.output : step.outputFor(recorded);
