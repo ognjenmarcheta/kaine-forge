@@ -804,6 +804,13 @@ pnpm harness:context --prepare
 ```
 
 The inventory identifies duplicates, historical explanations and reading rules.
+
+`.ai/context-budget.json` caps the words of the always-loaded files (`AGENTS.md`). Every
+session and every desk agent run pays for them. `pnpm ai:doctor` fails when a file is over its
+budget: cut text, or raise the budget in the same reviewed change. It warns when a budget is
+more than 5% above the file, so lower the budget after a cut. The file is not in the
+`ai:sync` manifest, because a downstream `AGENTS.md` carries its own project guide. Without the
+file, the doctor skips the check.
 Preparation creates baseline/candidate checkouts in `.ai.local/context-experiments/`
 from the same HEAD plus current nonignored working files. A snapshot hash records
 relative paths, entry types, modes, file bytes and stored symlink targets. Collection uses

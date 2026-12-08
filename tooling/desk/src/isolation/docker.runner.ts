@@ -88,6 +88,17 @@ const failure = (
   partial
 });
 
+/** What a failure keeps of a run that ended: its trace, session, denials, and cost. */
+const partialOf = <T>(outcome: AgentRunOutcome<T>): AgentRunPartial =>
+  outcome.ok
+    ? {
+        trace: outcome.result.trace,
+        sessionId: outcome.result.sessionId,
+        denials: outcome.result.denials,
+        costUsd: outcome.result.costUsd
+      }
+    : outcome.partial;
+
 export const createDockerAgentRunner = (
   deps: DockerRunnerDeps,
   stage: DockerStage
@@ -114,6 +125,7 @@ export const createDockerAgentRunner = (
     const staging = await makeStaging(context, "agent");
     let outcome: AgentRunOutcome<T>;
     const cleanup: { error: string | null } = { error: null };
+    const ran: { outcome?: AgentRunOutcome<T> } = {};
     try {
       const ticket = path.join(stage.artifactsDir, "ticket.md");
       await mkdir(path.join(staging, "artifacts"), { recursive: true });
@@ -216,10 +228,15 @@ export const createDockerAgentRunner = (
               });
           }
         };
-        return runnerFor().run(mapped);
+        ran.outcome = await runnerFor().run(mapped);
+        return ran.outcome;
       });
     } catch (error) {
-      outcome = failure(`The Docker run failed: ${describe(error)}`);
+      // A proxy cleanup that fails after the agent ended keeps the run's trace and cost.
+      outcome = failure(
+        `The Docker run failed: ${describe(error)}`,
+        ran.outcome === undefined ? undefined : partialOf(ran.outcome)
+      );
     } finally {
       await rm(staging, { recursive: true, force: true });
     }
@@ -265,11 +282,11 @@ export const createDockerAgentRunner = (
 
     if (outcome.ok) {
       if (problems.length === 0) return outcome;
-      return failure(`The agent finished, but the Docker transfer failed. ${problems.join(" ")}`, {
-        trace: outcome.result.trace,
-        sessionId: outcome.result.sessionId,
-        denials: outcome.result.denials
-      });
+      // The run finished and cost money: the issue's cap counts it.
+      return failure(
+        `The agent finished, but the Docker transfer failed. ${problems.join(" ")}`,
+        partialOf(outcome)
+      );
     }
     if (outcome.failure.kind !== "process-error") return outcome;
     const hint = LOGIN_PATTERN.test(outcome.failure.message) ? loginHint(provider) : "";

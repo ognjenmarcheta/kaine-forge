@@ -109,6 +109,67 @@ describe("steer", () => {
     ]);
   });
 
+  it("gives the steered Claude run only what the stopped run left of the cap", async () => {
+    env = await createPipelineEnv({
+      config: { maxIssueCostUsd: 5 },
+      steps: [
+        { ...planStep(), costUsd: 1 },
+        { ...heldBuild, costUsd: 2 },
+        buildStep(),
+        reviewStep()
+      ]
+    });
+    const { approving } = await runningAt(env, "builder");
+
+    await env.pipeline.steer(ISSUE, "Reuse the CSV helper.");
+    await approving;
+
+    expect(env.runner.requests.map((request) => request.maxBudgetUsd)).toEqual([
+      5,
+      4,
+      2,
+      undefined
+    ]);
+  });
+
+  it("starts no steered run when the stopped run spent the rest of the cap", async () => {
+    env = await createPipelineEnv({
+      config: { maxIssueCostUsd: 5 },
+      steps: [{ ...planStep(), costUsd: 1 }, { ...heldBuild, costUsd: 4 }, buildStep()]
+    });
+    const { approving } = await runningAt(env, "builder");
+
+    await env.pipeline.steer(ISSUE, "Reuse the CSV helper.");
+
+    expect(await approving).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(env.runner.requests.map((request) => request.role)).toEqual(["planner", "builder"]);
+    const state = await stateOf(env);
+    expect(state).toMatchObject({ spentUsd: 5 });
+    expect(state.history.at(-1)).toMatchObject({ code: "budget" });
+  });
+
+  it("counts the stopped run's cost when the steered run fails to start", async () => {
+    env = await createPipelineEnv({
+      config: { maxIssueCostUsd: 10 },
+      steps: [
+        { ...planStep(), costUsd: 1 },
+        { ...heldBuild, costUsd: 2 },
+        {
+          ...buildStep(),
+          effect: () => {
+            throw new Error("the runner broke");
+          }
+        }
+      ]
+    });
+    const { approving } = await runningAt(env, "builder");
+
+    await env.pipeline.steer(ISSUE, "Reuse the CSV helper.");
+
+    expect(await approving).toMatchObject({ outcome: "stopped", stop: "needs-you" });
+    expect(await stateOf(env)).toMatchObject({ spentUsd: 3 });
+  });
+
   it("refuses when no agent of the issue runs, and changes nothing", async () => {
     const e = await open([planStep()]);
     await e.pipeline.start(ISSUE, { override: false });

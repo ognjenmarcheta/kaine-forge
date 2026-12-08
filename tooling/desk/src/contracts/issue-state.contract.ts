@@ -27,8 +27,9 @@ const timestampSchema = z.iso.datetime({ offset: true });
 /** `stage`: the step id or engine state the issue was at. */
 /**
  * Why an issue stopped in `needs-you`: the machine's reasons, plus `intake` (the issue failed
- * intake), `interrupted` (the desk stopped mid-stage), and `no-provider` (no agent CLI on the
- * machine can run the step). The UI names a stop from it.
+ * intake), `interrupted` (the desk stopped mid-stage), `no-provider` (no agent CLI on the
+ * machine can run the step), and `budget` (the issue spent `maxIssueCostUsd`). The UI names a
+ * stop from it.
  */
 export const NEEDS_YOU_CODES = [
   "loop-limit",
@@ -38,7 +39,8 @@ export const NEEDS_YOU_CODES = [
   "pr-round-limit",
   "intake",
   "interrupted",
-  "no-provider"
+  "no-provider",
+  "budget"
 ] as const;
 export const needsYouCodeSchema = z.enum(NEEDS_YOU_CODES);
 export type NeedsYouCode = z.infer<typeof needsYouCodeSchema>;
@@ -193,6 +195,11 @@ const sharedFields = {
   pauseRequested: z.boolean().optional(),
   /** When the owner asked for the pause, or `null`. */
   pausedAt: timestampSchema.nullable().optional(),
+  /**
+   * Dollars the agent runs of this issue reported, failed runs included. `maxIssueCostUsd` caps
+   * it. Only Claude and OpenCode report a cost. A reader treats a missing field like 0.
+   */
+  spentUsd: z.number().nonnegative().optional(),
   createdAt: timestampSchema,
   updatedAt: timestampSchema
 };

@@ -167,6 +167,13 @@ export const deskConfigSchema = z
     maxPrRounds: z.number().int().min(1).default(DEFAULT_LOOP_LIMITS.prRounds),
     maxConcurrentAgents: z.number().int().positive().default(2),
     /**
+     * Hard cap in dollars on what the agent runs of one issue may cost, failed runs included.
+     * Each Claude run gets the rest as `--max-budget-usd`; once it is spent, no agent run starts
+     * and the issue stops in `needs-you` with the code `budget`. Codex reports no cost, so its
+     * runs do not count. Without it there is no cap.
+     */
+    maxIssueCostUsd: z.number().positive().max(1000).optional(),
+    /**
      * What each role asks for. The engine keeps it when that CLI runs, and otherwise moves the
      * role to the best provider that does (`agents/provider.choose.ts`).
      */

@@ -275,6 +275,28 @@ describe("createDockerAgentRunner with Claude", () => {
     );
   });
 
+  it("keeps the session and cost of a finished run when the proxy cannot be removed", async () => {
+    const { e, artifactsDir } = await prepare();
+    const { process } = scriptedProcess(e.docker, {
+      lines: fixtureLines("claude-structured.jsonl")
+    });
+    // The proxy container runs while the agent runs: make it stubborn then.
+    const wrapped: AgentProcess = async (request) => {
+      for (const [name, labels] of e.docker.containers) {
+        if (labels["kaine-desk.kind"] === "proxy") e.docker.stubborn.add(name);
+      }
+      return process(request);
+    };
+    const outcome = await runnerFor(e, artifactsDir, wrapped).run(
+      baseRequest({ role: "builder", cwd: e.repo.dir })
+    );
+    expect(outcome.ok ? "" : JSON.stringify(outcome.failure)).toContain("Proxy cleanup unverified");
+    expect(outcome.ok ? null : outcome.partial).toMatchObject({
+      sessionId: "00000000-0000-4000-8000-000000000001",
+      costUsd: 0.049637999999999995
+    });
+  });
+
   it("still brings the work back when the agent times out", async () => {
     const { e, artifactsDir } = await prepare();
     const { process } = scriptedProcess(e.docker, { result: { code: null, timedOut: true } });

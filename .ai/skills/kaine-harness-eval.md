@@ -1,6 +1,6 @@
 ---
 name: kaine-harness-eval
-description: Measure whether a specific guide or agent-definition rule actually changes agent output, record the verdict in the harness-eval ledger, and choose a better wording for a rule marked tighten.
+description: Measure whether a specific guide or agent-definition rule actually changes agent output, or whether a skill description makes agents load the skill when they should, record the verdict in the harness-eval ledger, and choose a better wording for a rule marked tighten.
 argument-hint: the rule to measure, or "next" to take the first unmeasured one
 ---
 
@@ -236,6 +236,57 @@ procedure to choose the new wording before you pay for a full run.
   choice in the ledger prose above the block.
 - **Adopt.** Edit only the canonical `.ai/` source, run `pnpm ai:install`, and
   follow workflow step 9.
+
+## Skill activation: precision and recall
+
+A skill works only when an agent loads it. The agent chooses from the skill's
+`description` alone, so the description is a rule too. Measure it when a skill
+is loaded for work it does not cover, or is skipped for work it does. Two
+numbers describe it: **recall** (of the prompts that need the skill, the part
+that loaded it) and **precision** (of the prompts that loaded it, the part that
+needed it). The desk checks only that a run loaded _a_ skill. It does not check
+that the skill was the right one.
+
+The guide requires some skills by rule, whatever their description says:
+`kaine-test` before test work, `kaine-explain` before a substantive final
+reply, `kaine-write-plan` for plans, and `kaine-summarize-work` before a
+handoff. For these, recall measures the rule and the description together.
+Say so in the ledger, or strip the rule from the guide with the
+injected-surface construction above to measure the description alone.
+
+1. **Write the prompt set before any trial.** Write 6 prompts that need the
+   skill and 6 near misses that a neighbouring skill or no skill owns. Take
+   the near misses from the skills whose descriptions overlap, for example
+   `kaine-review` against `kaine-simplify`, or `kaine-audit-ui` against
+   `kaine-design-review`. Write each prompt as a user would. Do not name the
+   skill or quote its description (_Keep the arms fair_, rule 1).
+2. **Run each prompt once, in a fresh agent, with tools.** The evidence is the
+   desk's skill evidence: a `Skill` call, or a read of the skill's file
+   (`skills/<name>/SKILL.md` or the canonical `.ai/skills/<name>.md`). Count a
+   read only when it reaches the instructions. A read that stops at the
+   frontmatter is an index lookup, not a load. A denied call delivers nothing:
+   count only a call that succeeded. Run each
+   trial to the agent's final reply, because the guide lets some skills load
+   late (`kaine-explain` loads before a substantive final reply). Stop a trial
+   early only after the skill under test has loaded. The choice of skill is the
+   result, not the finished task.
+3. **Score blind.** For each transcript, record the skills it loaded. Then
+   compute recall over the 6 positive prompts and precision over every prompt
+   that loaded the skill. When no trial loaded the skill, precision is
+   undefined: record it as `n/a`, beside recall `0/6`.
+4. **Act.** Rewrite the description when recall is below 5/6, or when a near
+   miss loaded the skill. Name the trigger the missed prompts used, or the
+   boundary the near misses crossed. Edit only `.ai/skills/<name>.md`, run
+   `pnpm ai:install`, and run the same prompt set again in a new session. Keep
+   a description that scores 5/6 or 6/6 and loads on no near miss, and name
+   the missed prompt in the ledger.
+
+Record the run in the ledger prose of `docs/agents/harness-evals.md` under the
+skill's name: the model and CLI version, the prompt set, the loaded skills per
+prompt, both numbers, and the description you changed. A description longer
+than the old one adds words to the skill index in `AGENTS.md`, which
+`.ai/context-budget.json` caps. With 6 prompts per side, the numbers find only
+a description that fails often.
 
 ## Which rules are worth measuring
 

@@ -88,6 +88,35 @@ const NO_MCP_FOR_OPENCODE =
   "OpenCode runs load only the desk's rules; the desk gives them no MCP server";
 const OPENCODE_NOTE = "OpenCode: the desk's permission rules, no MCP, no OS sandbox";
 
+/**
+ * How each MCP server of `.ai/mcp.json` reaches past the machine: `null` for a server that stays
+ * local, else what it sends out. Every agent run reads private files and untrusted issue or PR
+ * text, so an outbound server completes the lethal trifecta. The desk reports it in the run's
+ * receipt and refuses nothing. A server missing here counts as outbound.
+ */
+const MCP_EGRESS: ReadonlyMap<string, string | null> = new Map([
+  ["serena", null],
+  ["filesystem", null],
+  ["graphify", null],
+  ["gitbutler", "queries GitHub for pull request and CI state"],
+  ["context7", "sends query text to context7.com"],
+  ["better-auth", "sends query text to mcp.better-auth.com"],
+  ["firecrawl", "fetches any URL"],
+  ["playwright", "opens any URL"],
+  ["chrome-devtools", "opens any URL"]
+]);
+
+/** The trifecta note of a run whose loaded MCP servers include an outbound one, else `null`. */
+const trifectaNote = (mcp: readonly string[]): string | null => {
+  const outbound = mcp.flatMap((server) => {
+    const egress = MCP_EGRESS.has(server) ? MCP_EGRESS.get(server) : "has an unknown egress";
+    return egress === null || egress === undefined ? [] : [`${server} ${egress}`];
+  });
+  return outbound.length === 0
+    ? null
+    : `Lethal trifecta: the run reads private files and untrusted issue text, and ${outbound.join("; ")} (reported, not refused)`;
+};
+
 /** Why a provider loads none of the granted MCP servers, or `null` when it loads them. */
 const unloadedMcpReason = (provider: Provider): string | null => {
   switch (provider) {
@@ -193,6 +222,8 @@ export const resolveCapabilities = (input: ResolveCapabilitiesInput): Capability
     return [tool];
   });
 
+  const trifecta = trifectaNote(mcp);
+  if (trifecta !== null) notes.push(trifecta);
   if (input.provider === "codex") notes.push(CODEX_NOTE);
   if (input.provider === "opencode") notes.push(OPENCODE_NOTE);
   if (input.provider === "codex" && extraTools.length > 0) {

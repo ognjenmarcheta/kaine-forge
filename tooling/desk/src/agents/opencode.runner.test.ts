@@ -156,11 +156,15 @@ describe("createOpencodeRunner", () => {
     expect(outcome).toMatchObject({ ok: false, failure: { kind: "no-result" } });
   });
 
-  it("reports a schema mismatch for an answer of the wrong shape", async () => {
+  it("reports a schema mismatch for an answer of the wrong shape, with the run's cost", async () => {
     const outcome = await runner(fakeProcess("opencode-structured.jsonl", 0, {})).run(
       opencodeRequest()
     );
-    expect(outcome).toMatchObject({ ok: false, failure: { kind: "schema-mismatch" } });
+    expect(outcome).toMatchObject({
+      ok: false,
+      failure: { kind: "schema-mismatch" },
+      partial: { costUsd: 0 }
+    });
   });
 
   it.each([

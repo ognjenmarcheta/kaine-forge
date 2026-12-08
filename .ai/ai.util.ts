@@ -11,6 +11,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { isScalar, isSeq, parse as parseYaml, parseDocument } from "yaml";
+import { z } from "zod";
 
 import {
   guardedCommandMessage,
@@ -754,6 +755,86 @@ export const lintGuideSkillList = (guideContent: string, skillNames: string[]): 
 };
 
 export const readGuideSource = (): string => readFileSync(GUIDE_SRC, "utf8");
+
+export const CONTEXT_BUDGET_SRC = join(AI_DIR, "context-budget.json");
+
+/** Most words an always-loaded file may hold, by repository-relative path. */
+export type ContextBudget = Readonly<Record<string, number>>;
+
+const contextBudgetSchema = z
+  .object({ maxWords: z.record(z.string().min(1), z.number().int().positive()) })
+  .strict();
+
+/** The word count `pnpm ai:context` reports. */
+export const countWords = (text: string): number =>
+  text.trim().split(/\s+/u).filter(Boolean).length;
+
+/** A budget this far above the measured size is slack that lets the file grow unnoticed. */
+const CONTEXT_BUDGET_SLACK = 0.05;
+
+/**
+ * Always-loaded context is paid on every session and every desk agent run, so it grows only
+ * through a reviewed change to the budget. A file over budget is an error. A budget with more
+ * than 5% slack is a warning to lower it, so a cut stays cut.
+ */
+export const checkContextBudget = (
+  budget: ContextBudget,
+  wordsByFile: Readonly<Record<string, number | null>>
+): LintIssue[] =>
+  Object.entries(budget).flatMap(([file, maxWords]): LintIssue[] => {
+    const words = wordsByFile[file] ?? null;
+    if (words === null) {
+      return [
+        {
+          file: CONTEXT_BUDGET_SRC,
+          level: "error",
+          message: `${file} has a budget but does not exist`
+        }
+      ];
+    }
+    if (words > maxWords) {
+      return [
+        {
+          file: join(REPO_ROOT, file),
+          level: "error",
+          message: `${words} words, over its context budget of ${maxWords}. Cut text, or raise the budget in .ai/context-budget.json in a reviewed change`
+        }
+      ];
+    }
+    if (words < maxWords * (1 - CONTEXT_BUDGET_SLACK)) {
+      return [
+        {
+          file: CONTEXT_BUDGET_SRC,
+          level: "warning",
+          message: `${file} has ${words} words; lower its budget from ${maxWords} to keep the cut`
+        }
+      ];
+    }
+    return [];
+  });
+
+/** Reads `.ai/context-budget.json` and measures each budgeted file. No budget file: no check. */
+export const lintContextBudget = (): LintIssue[] => {
+  if (!existsSync(CONTEXT_BUDGET_SRC)) return [];
+  let budget: ContextBudget;
+  try {
+    budget = contextBudgetSchema.parse(
+      JSON.parse(readFileSync(CONTEXT_BUDGET_SRC, "utf8"))
+    ).maxWords;
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "unreadable";
+    return [
+      { file: CONTEXT_BUDGET_SRC, level: "error", message: `invalid context budget: ${reason}` }
+    ];
+  }
+  const wordsByFile = Object.fromEntries(
+    Object.keys(budget).map((file) => {
+      const path = join(REPO_ROOT, file);
+      return [file, existsSync(path) ? countWords(readFileSync(path, "utf8")) : null];
+    })
+  );
+  return checkContextBudget(budget, wordsByFile);
+};
 
 // SAFETY: .ai/mcp.json is the repo-tracked canonical MCP config, maintained by the
 // team in McpSource shape; every McpServer field is optional, so a malformed entry

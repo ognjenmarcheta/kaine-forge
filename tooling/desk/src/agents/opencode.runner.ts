@@ -138,7 +138,9 @@ export const createOpencodeRunner = (deps: OpencodeRunnerDeps = {}): AgentRunner
         const partial = {
           trace: summary.events,
           sessionId: summary.sessionId,
-          denials: summary.denials
+          denials: summary.denials,
+          // A failed run still cost money: the issue's cap counts it.
+          costUsd: summary.costUsd
         };
 
         if (run.aborted) return { ok: false, failure: { kind: "aborted" }, partial };
