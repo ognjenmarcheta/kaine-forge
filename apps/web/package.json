@@ -19,7 +19,7 @@
   "dependencies": {
     "@graphql-typed-document-node/core": "catalog:",
     "@journeyapps/wa-sqlite": "catalog:",
-    "@marsidev/react-turnstile": "1.6.3",
+    "@marsidev/react-turnstile": "1.6.4",
     "@paddle/paddle-js": "catalog:",
     "@repo/auth": "workspace:*",
     "@repo/feature-flags": "workspace:*",
