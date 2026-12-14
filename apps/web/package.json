@@ -19,7 +19,7 @@
   "dependencies": {
     "@graphql-typed-document-node/core": "catalog:",
     "@journeyapps/wa-sqlite": "catalog:",
-    "@marsidev/react-turnstile": "1.6.4",
+    "@marsidev/react-turnstile": "1.7.0",
     "@paddle/paddle-js": "catalog:",
     "@repo/auth": "workspace:*",
     "@repo/feature-flags": "workspace:*",
@@ -34,7 +34,7 @@
     "@tanstack/browser-db-sqlite-persistence": "catalog:",
     "@tanstack/react-db": "catalog:",
     "@tanstack/react-query": "catalog:",
-    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "@tanstack/tauri-db-sqlite-persistence": "catalog:",
     "@tauri-apps/api": "catalog:",
     "@tauri-apps/plugin-sql": "catalog:",
