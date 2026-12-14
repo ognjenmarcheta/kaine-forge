@@ -46,29 +46,29 @@ catalogs:
       specifier: ^4.3.5
       version: 4.3.5
     '@tanstack/browser-db-sqlite-persistence':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tanstack/db':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tanstack/db-sqlite-persistence-core':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tanstack/expo-db-sqlite-persistence':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tanstack/offline-transactions':
       specifier: 1.2.1
       version: 1.2.1
     '@tanstack/react-db':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tanstack/react-query':
       specifier: ^5.108.4
       version: 5.108.4
     '@tanstack/tauri-db-sqlite-persistence':
-      specifier: 1.0.0-rc.1.7
-      version: 1.0.0-rc.1.7
+      specifier: 1.0.0-rc.1.8
+      version: 1.0.0-rc.1.8
     '@tauri-apps/api':
       specifier: 2.13.0
       version: 2.13.0
@@ -555,10 +555,10 @@ importers:
         version: link:../../packages/translation
       '@tanstack/expo-db-sqlite-persistence':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(expo-sqlite@55.0.20(expo@55.0.28)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.14)(react@19.2.0))(react@19.2.0))(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(expo-sqlite@55.0.20(expo@55.0.28)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.14)(react@19.2.0))(react@19.2.0))(typescript@5.9.3)
       '@tanstack/react-db':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(react@19.2.0)(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(react@19.2.0)(typescript@5.9.3)
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.2.14)(react@19.2.0)
@@ -718,10 +718,10 @@ importers:
         version: link:../../packages/ui
       '@tanstack/browser-db-sqlite-persistence':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(@journeyapps/wa-sqlite@1.7.2)(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(@journeyapps/wa-sqlite@1.7.2)(typescript@5.9.3)
       '@tanstack/react-db':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(react@19.2.8)(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(react@19.2.8)(typescript@5.9.3)
       '@tanstack/react-query':
         specifier: 'catalog:'
         version: 5.108.4(@types/react@19.2.18)(react@19.2.8)
@@ -730,7 +730,7 @@ importers:
         version: 5.108.4(@tanstack/react-query@5.108.4(@types/react@19.2.18)(react@19.2.8))(@types/react@19.2.18)(react@19.2.8)
       '@tanstack/tauri-db-sqlite-persistence':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(@tauri-apps/plugin-sql@2.7.0)(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(@tauri-apps/plugin-sql@2.7.0)(typescript@5.9.3)
       '@tauri-apps/api':
         specifier: 'catalog:'
         version: 2.13.0
@@ -1138,13 +1138,13 @@ importers:
     dependencies:
       '@tanstack/db':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(typescript@5.9.3)
       '@tanstack/db-sqlite-persistence-core':
         specifier: 'catalog:'
-        version: 1.0.0-rc.1.7(typescript@5.9.3)
+        version: 1.0.0-rc.1.8(typescript@5.9.3)
       '@tanstack/offline-transactions':
         specifier: 'catalog:'
-        version: 1.2.1(@tanstack/db@1.0.0-rc.1.7(typescript@5.9.3))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.8))
+        version: 1.2.1(@tanstack/db@1.0.0-rc.1.8(typescript@5.9.3))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.8))
     devDependencies:
       '@babel/core':
         specifier: 'catalog:'
@@ -6298,8 +6298,8 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/browser-db-sqlite-persistence@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-a5xfCU50QYgG86c2mNX7xc/2GURlDboboe0DWrwMCa8fNrKKF6RMvQZyJ5eyDDbK4rGJwltTFbhocs6wLqXZeg==}
+  '@tanstack/browser-db-sqlite-persistence@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-iair3ZOGVSNahEN0saHM1oXbXVq6Oe8dFNgWJ9AVMYIFHPTKumd6vpG+jGDFlVmlYQLeOlmbk5UqMdLFmzDwNQ==}
     peerDependencies:
       '@journeyapps/wa-sqlite': ^1.4.1
       typescript: '>=4.7'
@@ -6307,24 +6307,24 @@ packages:
       typescript:
         optional: true
 
-  '@tanstack/db-ivm@1.0.0-rc.1.5':
-    resolution: {integrity: sha512-sbqG4Gveqq9Ivrqapan0CaYAqrplYXVYmqv5bG2lw85/Y8QvUrlUbOFm2Dx7aEHOs6grE5H7G9S+TxPdK5E59A==}
+  '@tanstack/db-ivm@1.0.0-rc.1.6':
+    resolution: {integrity: sha512-dMuXUsama1Cr1l2oC7Vyhzd6kxF3GUO6Cgz/Ur8KJ/ekX8M3UWSp8LsSpGes6N7HgGGqElbQigxAoHWFhSZasg==}
     peerDependencies:
       typescript: '>=4.7'
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@tanstack/db-sqlite-persistence-core@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-yugizvSAVKelam2qZMuP6X2cOsdmlASj9OZUuMrxGNmTaL79t55jjDNP3aa9+XG30R6LKG8kDzGpG6J+mvGMkg==}
+  '@tanstack/db-sqlite-persistence-core@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-tN/p1EhHqnq/8qH2iro6KpVA8NT8+7HdkDCcRwSL3JwPdXiMsZRxfRypnhQgkLEQRuyKzVL2ACsQHAA9OAXVvw==}
     peerDependencies:
       typescript: '>=4.7'
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@tanstack/db@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-Su40m34/IhJv+EUZHGbS5Qc9/3HQt559c9CexmvUSKfLzZclTzmmZ2lO4VGMAzp5DyxTZzgpRP2aQKve+FDxiA==}
+  '@tanstack/db@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-DvYb2YwXb8/O+tNR7GTtyaRmxPil3xYHxEdcTx8xYJR87jqBbdL76ahjdjswlJXUyFDo/eByQuW/QIrNIPxj8w==}
     peerDependencies:
       typescript: '>=4.7'
     peerDependenciesMeta:
@@ -6335,8 +6335,8 @@ packages:
     resolution: {integrity: sha512-MiBx6Ybr65MFatCnk8IJzhGxd4hvsvEap4aT0gXOC274rV4hm0UPNHxznB5KGYtu84aXrIAsJEBElqzdPe+eeg==}
     engines: {node: '>=18'}
 
-  '@tanstack/expo-db-sqlite-persistence@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-fr7E2Cuw++y5ZZyegWyIOaS0xM0IDzBf20hdcrBPuQFlROSfF+0aF3rA7C/6QMKSO/gQfoy9SflClErAuMEVew==}
+  '@tanstack/expo-db-sqlite-persistence@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-LlBgsSd0bVNkIuqrjpBaen/FdwEABnDvTR8YA5VgUfMWqzudJHzU0xb/Klh19+CXtyL4ibflh3tToQ5hKkMnmA==}
     peerDependencies:
       expo-sqlite: ^55.0.10 || ^57.0.0
       typescript: '>=4.7'
@@ -6377,8 +6377,8 @@ packages:
   '@tanstack/query-devtools@5.108.4':
     resolution: {integrity: sha512-jSlDCeqn2mqxsGeey4qtFIQlxZNWaKVu1x0wTAf86654rHuh6RLikAFrcDpaQ1EIKUYuL1/FxQtrzfGpd7TeFw==}
 
-  '@tanstack/react-db@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-KHoipZyXyBHpVZdIfmsQllCLOf81avs3F/2wzqeGFC8VARrY/tmq1ZRoaiVzStEtM84QrT80OxhIs3tY15JXng==}
+  '@tanstack/react-db@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-YzjVC335bCogHIU1oZOmAjolbe3asswJ8SLFn1aFX6yd82j8MigiPfPXV03UwFjvjk1hEes9kdSxuvihKlvGkA==}
     peerDependencies:
       react: '>=18.0.0'
 
@@ -6428,8 +6428,8 @@ packages:
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/tauri-db-sqlite-persistence@1.0.0-rc.1.7':
-    resolution: {integrity: sha512-NuFUw+bzmXys+WSMMS6mXMe5kHy/e/VJjq+dxF5u7mZptiqM6y0/MzrJIYuqVK/KAaigv8EUvps6/1SmYq7nhw==}
+  '@tanstack/tauri-db-sqlite-persistence@1.0.0-rc.1.8':
+    resolution: {integrity: sha512-3hvoUtr7Q8WjkB3M9bmQZwkEeLSaSkkJtJG8tf/A3sZFYujI0uRRYHWcpCjmW9ZgVJihL1/JYS0JAfPZN+Yf1w==}
     peerDependencies:
       '@tauri-apps/plugin-sql': ^2.3.2
       typescript: '>=4.7'
@@ -18814,37 +18814,37 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.4.1(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tanstack/browser-db-sqlite-persistence@1.0.0-rc.1.7(@journeyapps/wa-sqlite@1.7.2)(typescript@5.9.3)':
+  '@tanstack/browser-db-sqlite-persistence@1.0.0-rc.1.8(@journeyapps/wa-sqlite@1.7.2)(typescript@5.9.3)':
     dependencies:
       '@journeyapps/wa-sqlite': 1.7.2
-      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.8(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
 
-  '@tanstack/db-ivm@1.0.0-rc.1.5(typescript@5.9.3)':
+  '@tanstack/db-ivm@1.0.0-rc.1.6(typescript@5.9.3)':
     optionalDependencies:
       typescript: 5.9.3
 
-  '@tanstack/db-sqlite-persistence-core@1.0.0-rc.1.7(typescript@5.9.3)':
+  '@tanstack/db-sqlite-persistence-core@1.0.0-rc.1.8(typescript@5.9.3)':
     dependencies:
       '@standard-schema/spec': 1.1.0
-      '@tanstack/db': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db': 1.0.0-rc.1.8(typescript@5.9.3)
     optionalDependencies:
       typescript: 5.9.3
 
-  '@tanstack/db@1.0.0-rc.1.7(typescript@5.9.3)':
+  '@tanstack/db@1.0.0-rc.1.8(typescript@5.9.3)':
     dependencies:
       '@standard-schema/spec': 1.1.0
-      '@tanstack/db-ivm': 1.0.0-rc.1.5(typescript@5.9.3)
+      '@tanstack/db-ivm': 1.0.0-rc.1.6(typescript@5.9.3)
       '@tanstack/pacer-lite': 0.3.0
     optionalDependencies:
       typescript: 5.9.3
 
   '@tanstack/devtools-event-client@0.5.1': {}
 
-  '@tanstack/expo-db-sqlite-persistence@1.0.0-rc.1.7(expo-sqlite@55.0.20(expo@55.0.28)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.14)(react@19.2.0))(react@19.2.0))(typescript@5.9.3)':
+  '@tanstack/expo-db-sqlite-persistence@1.0.0-rc.1.8(expo-sqlite@55.0.20(expo@55.0.28)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.14)(react@19.2.0))(react@19.2.0))(typescript@5.9.3)':
     dependencies:
-      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.8(typescript@5.9.3)
       expo-sqlite: 55.0.20(expo@55.0.28)(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.14)(react@19.2.0))(react@19.2.0)
     optionalDependencies:
       typescript: 5.9.3
@@ -18859,9 +18859,9 @@ snapshots:
     dependencies:
       remove-accents: 0.5.0
 
-  '@tanstack/offline-transactions@1.2.1(@tanstack/db@1.0.0-rc.1.7(typescript@5.9.3))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.8))':
+  '@tanstack/offline-transactions@1.2.1(@tanstack/db@1.0.0-rc.1.8(typescript@5.9.3))(react-native@0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.8))':
     dependencies:
-      '@tanstack/db': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db': 1.0.0-rc.1.8(typescript@5.9.3)
     optionalDependencies:
       react-native: 0.83.10(@babel/core@7.29.17)(@types/react@19.2.18)(react@19.2.8)
 
@@ -18884,16 +18884,16 @@ snapshots:
       solid-transition-group: 0.2.3(solid-js@1.9.20)
       superjson: 2.2.7
 
-  '@tanstack/react-db@1.0.0-rc.1.7(react@19.2.0)(typescript@5.9.3)':
+  '@tanstack/react-db@1.0.0-rc.1.8(react@19.2.0)(typescript@5.9.3)':
     dependencies:
-      '@tanstack/db': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db': 1.0.0-rc.1.8(typescript@5.9.3)
       react: 19.2.0
     transitivePeerDependencies:
       - typescript
 
-  '@tanstack/react-db@1.0.0-rc.1.7(react@19.2.8)(typescript@5.9.3)':
+  '@tanstack/react-db@1.0.0-rc.1.8(react@19.2.8)(typescript@5.9.3)':
     dependencies:
-      '@tanstack/db': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db': 1.0.0-rc.1.8(typescript@5.9.3)
       react: 19.2.8
     transitivePeerDependencies:
       - typescript
@@ -18945,9 +18945,9 @@ snapshots:
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/tauri-db-sqlite-persistence@1.0.0-rc.1.7(@tauri-apps/plugin-sql@2.7.0)(typescript@5.9.3)':
+  '@tanstack/tauri-db-sqlite-persistence@1.0.0-rc.1.8(@tauri-apps/plugin-sql@2.7.0)(typescript@5.9.3)':
     dependencies:
-      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.7(typescript@5.9.3)
+      '@tanstack/db-sqlite-persistence-core': 1.0.0-rc.1.8(typescript@5.9.3)
       '@tauri-apps/plugin-sql': 2.7.0
     optionalDependencies:
       typescript: 5.9.3
