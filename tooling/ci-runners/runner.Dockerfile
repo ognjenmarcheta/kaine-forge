@@ -3,7 +3,7 @@
 # git, curl, unzip, and jq. This adds what the self-hosted prerequisite check in
 # .github/actions/setup-node-pnpm still needs: node on PATH and gh, plus zstd so
 # actions/cache uses zstd as on hosted runners.
-FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS node
+FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS node
 
 FROM ghcr.io/actions/actions-runner:2.338.2@sha256:6d0b2d80d80f143f77dcb676e50920100bbb547e39e883454d57f45ab8c31300
 
