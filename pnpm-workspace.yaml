@@ -15,7 +15,7 @@ catalog:
   # re-resolution, and shared packages such as @expo/metro-config can then link to
   # that Babel 8 copy of expo, which breaks `expo export`. Add the devDependency
   # to a new workspace that pulls in react-native or expo.
-  "@babel/core": "^7.29.17"
+  "@babel/core": "^7.29.20"
   # Runtime libraries shared across workspaces
   better-auth: "^1.7.29"
   "@better-auth/expo": "1.7.29"
@@ -29,15 +29,15 @@ catalog:
   drizzle-orm: "^0.45.4"
   graphql: "^16.15.0"
   graphql-request: "^7.4.0"
-  graphql-ws: "^6.4.3"
+  graphql-ws: "^6.5.0"
   # Payment provider SDKs (packages/billing). Exact pins: Stripe pins its API version per
   # release, and the adapter sets that version explicitly.
-  stripe: "23.2.0"
+  stripe: "23.4.0"
   "@paddle/paddle-node-sdk": "3.13.0"
   # Paddle.js loader for the overlay checkout (apps/web).
   "@paddle/paddle-js": "1.6.6"
   # Postgres job runner (packages/jobs, ADR 0018). Uses DATABASE_URL; no Redis.
-  pg-boss: "^12.40.1"
+  pg-boss: "^12.43.0"
   # Types of the pg driver (packages/db pool; apps/api LISTEN/NOTIFY across replicas, #802).
   "@types/pg": "^8.23.1"
   zod: "^4.6.7"
@@ -47,10 +47,10 @@ catalog:
   # Transactional email HTML and plain text (packages/email). The renderer only:
   # @react-email/components is deprecated and its successor, react-email, ships the
   # preview CLI (esbuild, socket.io, tailwindcss) as runtime dependencies.
-  "@react-email/render": "^2.3.1"
+  "@react-email/render": "^2.3.2"
   # Agent and flow definition files of the agent desk (tooling/desk). Already in the lockfile via vite.
   yaml: "^2.9.1"
-  "@tanstack/react-query": "^5.108.4"
+  "@tanstack/react-query": "^5.108.8"
   # Offline sync (ADR 0020): exact pins, the 1.0 RC set (rc.1.2 and offline-transactions 1.2.0 passed minimumReleaseAge).
   "@tanstack/db": "1.0.0-rc.1.7"
   "@tanstack/react-db": "1.0.0-rc.1.7"
@@ -69,16 +69,16 @@ catalog:
   # Markdown to Word and PowerPoint export (tooling/doc-export). Exact pins: the files are
   # agent output, so a dependency update is a reviewed change. jszip reads them back for --verify,
   # and the API zips data export archives with it.
-  docx: "9.16.2"
+  docx: "9.17.0"
   pptxgenjs: "4.0.1"
   jszip: "^3.10.1"
   # Flow graph of the local agent desk (tooling/desk-ui). Brings zustand ^4 as its own nested dependency.
-  "@xyflow/react": "^13.0.3"
+  "@xyflow/react": "^13.1.0"
   # 3D viewer (packages/ui-3d) and the scenes that use it. Exact pins; upgrade three and
   # @types/three together, since the types track three's release number.
   three: "0.187.0"
   "@types/three": "0.187.0"
-  "@graphql-typed-document-node/core": "^3.2.0"
+  "@graphql-typed-document-node/core": "^3.3.0"
   class-variance-authority: "^0.7.1"
   clsx: "^2.1.1"
   tailwind-merge: "^3.7.3"
@@ -93,21 +93,21 @@ catalog:
   # Web Tailwind v4 (keep @tailwindcss/vite on the same minor line)
   tailwindcss: "^4.3.3"
   # Tooling
-  "@playwright/test": "^1.65.2"
+  "@playwright/test": "^1.66.1"
   # In-process Postgres for migration and tenancy tests (packages/db, apps/api).
-  "@electric-sql/pglite": "^0.6.1"
+  "@electric-sql/pglite": "^0.6.3"
   "@tailwindcss/vite": "^4.3.5"
   "@vitejs/plugin-react": "^6.3.1"
-  vite: "^8.4.1"
-  jsdom: "^31.0.1"
+  vite: "^8.4.4"
+  jsdom: "^31.3.0"
   "@testing-library/dom": "^10.4.2"
   "@testing-library/react": "^16.3.3"
-  "@testing-library/user-event": "^14.6.14"
+  "@testing-library/user-event": "^14.6.15"
   typescript: "^5.9.2"
   eslint: "^9.35.0"
   # TypeScript resolver for eslint-plugin-import (packages/config/eslint/base.js). Without it the
   # import rules, import/no-cycle included, cannot follow a .ts import and pass silently.
-  eslint-import-resolver-typescript: "^4.4.5"
+  eslint-import-resolver-typescript: "^4.4.6"
   # Keep vitest and its UI/coverage companions on the same version (peer deps);
   # monorepo-alignment pins the lockstep and Dependabot groups them (#324).
   # 4.x: v8 coverage uses AST-aware remapping and only reports files it loads
@@ -116,8 +116,8 @@ catalog:
   vitest: "4.1.12"
   "@vitest/coverage-v8": "4.1.12"
   "@vitest/ui": "4.1.12"
-  prettier: "^3.10.2"
-  "@types/node": "^24.19.4"
+  prettier: "^3.10.3"
+  "@types/node": "^24.19.5"
 
 catalogs:
   # Expo SDK / React Native singleton graph — pin exactly; freezes paths (issue #198).
