@@ -307,6 +307,8 @@ This index is generated from canonical skill metadata:
 - `kaine-fix-ci`: Investigate failing CI by reading logs, reproducing locally, and implementing the smallest safe fix.
 - `kaine-graph`: Build and query the Graphify codebase knowledge graph for architecture, impact analysis, and cross-layer tracing.
 - `kaine-harness-eval`: Measure whether a specific guide or agent-definition rule actually changes agent output, or whether a skill description makes agents load the skill when they should, record the verdict in the harness-eval ledger, and choose a better wording for a rule marked tighten.
+- `kaine-ideas`: Generate 10 breakthrough ideas, each grounded in a checked research paper from a different field, with a one-week test and a kill criterion. Ask for "10 more" to get the next batch.
+- `kaine-innovate`: Push any answer, plan, or design past the obvious one to a bolder answer that is grounded in checked evidence, feasible, and paired with a cheap kill test. Add it to any skill or prompt.
 - `kaine-intake`: Assess a new issue for implementation readiness, specification work, missing information, or human handling without implementing it.
 - `kaine-motion-review`: Act as a motion designer for a UI plan, issue, or diff — specify or review each animation against the motion contract, the MOTION rules, and the theme motion tokens, and name the test that proves it. Not for building the animation (kaine-build-ui) or a full UI audit (kaine-audit-ui).
 - `kaine-open-pr`: Create a task branch or prepare a draft pull request using Kaine Forge branch naming, checks, changeset rules, and GitHub flow.

@@ -236,6 +236,8 @@ export const KAINE_SKILLS: readonly string[] = [
   "kaine-fix-ci",
   "kaine-graph",
   "kaine-harness-eval",
+  "kaine-ideas",
+  "kaine-innovate",
   "kaine-intake",
   "kaine-motion-review",
   "kaine-open-pr",
