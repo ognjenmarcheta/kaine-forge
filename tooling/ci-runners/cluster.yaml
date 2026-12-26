@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
         - name: registry
-          image: registry:3.1.1@sha256:325b4b29b041e82803abeb703e201655e4e23ab83264ec1a7c9ddb0a5b14a6e0
+          image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
           env:
             - name: REGISTRY_PROXY_REMOTEURL
               value: https://registry-1.docker.io
@@ -95,7 +95,7 @@ spec:
     spec:
       containers:
         - name: buildkitd
-          image: moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
+          image: moby/buildkit:v0.35.2@sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
           args:
             - --addr
             - unix:///run/buildkit/buildkitd.sock

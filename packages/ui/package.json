@@ -43,8 +43,8 @@
     "clean": "rm -rf dist .turbo"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@repo/theme": "workspace:*",
     "@tanstack/react-form": "^1.33.6",
     "class-variance-authority": "catalog:",
@@ -53,7 +53,7 @@
     "d3-scale": "4.0.3",
     "d3-shape": "3.2.1",
     "lucide-react": "catalog:",
-    "radix-ui": "^1.8.1",
+    "radix-ui": "^1.9.1",
     "react": "catalog:",
     "recharts": "3.11.3",
     "sonner": "catalog:",
