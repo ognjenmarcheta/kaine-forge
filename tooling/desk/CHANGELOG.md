@@ -1,5 +1,11 @@
 # @repo/desk
 
+## 0.9.1
+
+### Patch Changes
+
+- 7d1fae4: The desk lists the new `kaine-innovate` and `kaine-ideas` skills in `KAINE_SKILLS`, so a desk agent that does not name them is denied them.
+
 ## 0.9.0
 
 ### Minor Changes

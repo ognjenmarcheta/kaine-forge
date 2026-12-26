@@ -1,5 +1,12 @@
 # @repo/doc-export
 
+## 0.1.9
+
+### Patch Changes
+
+- Updated dependencies [7d1fae4]
+  - @repo/desk@0.9.1
+
 ## 0.1.8
 
 ### Patch Changes
