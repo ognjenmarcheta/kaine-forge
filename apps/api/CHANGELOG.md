@@ -1,5 +1,12 @@
 # @repo/api
 
+## 2.5.5
+
+### Patch Changes
+
+- Updated dependencies [27ae3f8]
+  - @repo/billing@0.1.3
+
 ## 2.5.4
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @repo/desk-ui
 
+## 0.6.8
+
+### Patch Changes
+
+- Updated dependencies [7d1fae4]
+  - @repo/desk@0.9.1
+
 ## 0.6.7
 
 ### Patch Changes
