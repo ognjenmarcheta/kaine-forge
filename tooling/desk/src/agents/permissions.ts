@@ -228,6 +228,7 @@ export const KAINE_SKILLS: readonly string[] = [
   "kaine-create-theme",
   "kaine-debug",
   "kaine-design-review",
+  "kaine-design-team",
   "kaine-document-release",
   "kaine-domain-language",
   "kaine-dx-review",

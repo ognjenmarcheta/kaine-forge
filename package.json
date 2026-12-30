@@ -77,6 +77,7 @@
     "theme:build": "tsx packages/theme/src/theme.cli.ts",
     "theme:check": "tsx packages/theme/src/theme.cli.ts --check",
     "ui:check": "node scripts/ui-check.mjs",
+    "design:walk": "node scripts/design-walk.mjs",
     "docs:for": "node scripts/docs-for.mjs",
     "review:pre": "node scripts/pre-review.mjs",
     "public-text:check": "node scripts/check-public-text.mjs",
