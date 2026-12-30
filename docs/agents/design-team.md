@@ -59,7 +59,7 @@ You judge the picture, inside the project's design system.
 4. Light and dark, wide and narrow.
 5. Long names, many items, no items.
 
-Cite the rule ID from `docs/ui/guidelines.md` or the section of `DESIGN_SYSTEM.md`. Propose changes in `--ds-*` tokens.
+Cite the rule ID from `docs/ui/guidelines.md` or the section of `DESIGN_SYSTEM.md`. Propose changes in `--ds-*` tokens. When the design system itself is what makes the app look like any other, say so as one finding of its own, with two pictures as proof.
 
 ### Access and words
 
