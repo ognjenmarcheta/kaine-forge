@@ -270,6 +270,8 @@ let storageState;
 if (plan.login) {
   const context = await newContext(Object.keys(VIEWPORTS)[0], SCHEMES[0]);
   const page = await context.newPage();
+  // Sign-in can need the same mocks as the screens, such as a desktop shell bridge.
+  await hooks.setup?.(page, plan.login);
   await act(page, ["goto", plan.login.path]);
   for (const step of plan.login.steps) await act(page, step);
   await page.waitForURL((url) => !url.pathname.startsWith(plan.login.path), { timeout: 20000 });

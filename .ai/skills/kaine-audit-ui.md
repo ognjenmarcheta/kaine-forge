@@ -8,7 +8,7 @@ argument-hint: route, component, diff, or recreation plus its reference image
 
 ## Goal and non-goals
 
-Find what breaks the UI rules, with evidence, and rank it. Do not fix while auditing unless asked; do not report taste as a finding. Every finding names a rule ID from `docs/ui/guidelines.md`.
+Find what breaks the UI rules, with evidence, and rank it. Do not fix while auditing unless asked; do not report taste as a finding. Every finding names a rule ID from `docs/ui/guidelines.md`, or `PROFILE-n` from `docs/ui/product-profile.md` when the product has one.
 
 The agent desk runs this skill on a lab screen as an **audit job** (ADR 0021): the auditor writes nothing, works in the job's own lab server with the Playwright browser, and returns each finding as an issue; the owner ticks the findings the desk files.
 
@@ -20,6 +20,7 @@ The agent desk runs this skill on a lab screen as an **audit job** (ADR 0021): t
 4. **Walk the keyboard path**: Tab through the page, open and close each overlay, and use the arrow keys in composite widgets.
 5. **Check the states**: loading, empty, error, and content; a failed write; a pending submit.
 6. **Read against the checklist** in `docs/ui/quality-checklist.md`.
+7. **Check the product profile**, when `docs/ui/product-profile.md` exists: answer each rule for the screen with content made to break it, such as two records with the same name or a missing value.
 
 ## Reference mode
 
@@ -39,4 +40,4 @@ A deviation that a MUST rule forced, listed with its rule ID, does not lower the
 
 ## Report
 
-Findings first, most severe first: `<rule ID> <severity> <where>: <what fails>. <fix>.` Severities: blocker (a MUST rule), major (a default rule with user impact), minor. Then the scores in reference mode, then the commands run with their results.
+Findings first, most severe first: `<rule ID> <severity> <where>: <what fails>. <fix>.` Severities: blocker (a MUST rule or a profile rule), major (a default rule with user impact), minor. Then the scores in reference mode, then the commands run with their results.

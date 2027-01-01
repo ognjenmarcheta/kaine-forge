@@ -8,7 +8,7 @@ Rules marked **MUST** protect accessibility or data. The others are strong defau
 
 When rules and requests pull in different directions, decide in this order:
 
-1. **MUST rules.** Accessibility and data rules always hold.
+1. **MUST rules.** Accessibility and data rules always hold. So do the rules of `docs/ui/product-profile.md`, when the product has one: the rules that its users, their context of use, and its hazards add, cited as `PROFILE-1`, `PROFILE-2`, and so on. `kaine-design-team` writes that file after the owner accepts it (`docs/agents/design-team.md`).
 2. **The requested look.** A screenshot to recreate, a brand book, a `DESIGN.md`, or the owner's direction sets the palette, type, shape, density, and mood. It wins over the template defaults, including the default theme and the visual-taste rules in `DESIGN_SYSTEM.md` §13.
 3. **Template defaults.** The default theme and the rules below.
 

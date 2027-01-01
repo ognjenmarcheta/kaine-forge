@@ -1,6 +1,6 @@
 # Design Team
 
-The brief, the domain profile, the roles, the walk, and the report that `kaine-design-team` uses. The research behind them is in [`design-research.md`](design-research.md).
+The brief, the product profile, the roles, the walk, and the report that `kaine-design-team` uses. The research behind them is in [`design-research.md`](design-research.md).
 
 ## The brief
 
@@ -12,16 +12,35 @@ Every reviewer judges against `brief.md`. Write at most two pages, in this order
 
    `As a <user>, when <situation>, I want to <goal>, so that <outcome>. Done when <what they see>.`
 
-4. **Stakes:** what a wrong action costs (money, health, law, data, trust, time), which actions cannot be undone, and which mistakes are likely: a wrong object, a wrong number, a missed warning.
-5. **Domain profile:** the rules from the table below that apply, each with its reason from points 2 to 4.
+4. **Hazards:** for each top task, what can go wrong, as one line each:
+
+   `<top task> | <what goes wrong> | <harm: money, health, law, data, trust, time> | <likely, possible, or rare> | <can it be undone?>`
+
+   Think of a wrong object, a wrong number, a missed warning, a missing value read as normal, lost input, and an action sent twice. Three to eight lines are enough for most products.
+
+5. **Product profile:** one rule for each hazard that is serious or likely, and each row of the table below that applies, in the format below.
 6. **Words:** the users' own words, and the things that have two names.
 7. **Decisions that stand**, and **guesses**, each marked.
 
 For a new product, the owner's idea is the only source. Expect more guesses, and ask about the users and the stakes at gate 1.
 
-## The domain profile
+## The product profile
 
-A clinic, a trading desk, and a photo app need different screens, and the template defaults fit none of them fully. Go through each row. When the brief shows the condition, write the rule into the profile with its reason. Reviewers, the critic, and the self-audit check each rule.
+A clinic, a trading desk, and a photo app need different screens, and the template defaults fit none of them fully. The profile holds the rules that this product adds. Each rule comes from a hazard in the brief or from a row of the table below, and has a picture that proves it:
+
+```markdown
+**PROFILE-1. The chart header names the patient on every sub-view.**
+Reason: two patients with the same family name are open on one ward; an order for the wrong one harms both.
+Proof: `chart-orders-same-name` in `plan.json`.
+```
+
+- **Rule:** one sentence that a reviewer can answer with yes or no on a picture.
+- **Reason:** the hazard or the table row, in the words of the brief.
+- **Proof:** a screen in `plan.json` whose content is made to break the rule: two records with the same name, a value that is pending, a record that is final, a number with many digits, a lost connection. A rule without a proof screen is a gap in the report.
+
+The profile starts in `brief.md`. The owner may remove or change a rule at gate 2. Then write the accepted rules to `docs/ui/product-profile.md`, under a one-paragraph summary of the users and their context of use. That file is tracked: `docs/ui/guidelines.md` gives its rules the rank of MUST rules, and `kaine-build-ui` and `kaine-audit-ui` read it for every later change. Change it only with a new hazard, a new finding, or the owner's word.
+
+Go through each row of the table. When the brief shows the condition, write the rule into the profile.
 
 | When the brief shows                                                                                   | The profile adds                                                                                                                                                                                                                                                           |
 | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -39,13 +58,15 @@ A clinic, a trading desk, and a photo app need different screens, and the templa
 
 Examples: a patient chart in a clinic meets almost every row. A home-budget app meets the rows for occasional use, private data, and amounts. A developer tool meets the rows for daily expert use and long input.
 
+The table is a list of common cases, and the hazards are the source. A hazard that no row covers still gets a rule.
+
 ## The team
 
 Build each prompt from three parts: the contract, one role, and the facts (paths of `brief.md`, `flows.md`, `before/`, `facts.json`, `tasks.json`, the repo, `docs/ui/guidelines.md`, the known gaps). Leave out your own opinion of the app: a reviewer who gets it tends to return it.
 
 ### Contract, for everyone
 
-- Read `brief.md` first. Judge for these people, their context of use, these top tasks, and the domain profile.
+- Read `brief.md` first. Judge for these people, their context of use, these top tasks, and the product profile.
 - Look at the pictures themselves, sheets first and then single screens. Use `facts.json` to check, and the code to explain.
 - Change no file outside your own report. Do not start, stop, or sign in to the person's own instance.
 - One finding per problem, in this form:
@@ -76,11 +97,11 @@ AI finishes tasks more often and more directly than people do, and so it overloo
 
 ### Daily expert
 
-You know the domain well, you know this app, and you use it every day. You are fast, often interrupted, and under pressure. Judge against the domain profile.
+You know the domain well, you know this app, and you use it every day. You are fast, often interrupted, and under pressure. Judge against the hazards and the product profile.
 
-1. For each top task: presses, fields, and screens from `tasks.json`, and the keyboard path. Where does the app slow an expert down?
+1. For each top task: presses, fields, and screens from `tasks.json`. Then find its keyboard path in the code or on the running copy. Where does the app slow an expert down?
 2. Density: does each screen show what the person needs to decide, without opening things one by one?
-3. Risk: where could a person act on the wrong object, miss a warning, read a missing value as normal, or change a final record?
+3. Risk: take each hazard in the brief. Does the screen prevent it, show it in time, or let the person undo it? Look at the proof screen of each profile rule. Name a hazard that the brief missed.
 4. Friction: which serious actions have too little, and which harmless ones have too much?
 5. Interruption: leave each top task in the middle. What is kept, and can the person tell where they were?
 
@@ -118,7 +139,7 @@ Cite the rule ID from `docs/ui/guidelines.md` or the section of `DESIGN_SYSTEM.m
 
 ### Researcher
 
-For each top task, find how two or three strong products solve it, direct competitors first, and what people praise and complain about in reviews, forums, and support pages. Look for case studies: a published redesign or study of a similar product with a measured result. Then look for the domain's standards, regulations, and safety studies that back or change the domain profile, and for studies on the open questions in the brief.
+For each top task, find how two or three strong products solve it, direct competitors first, and what people praise and complain about in reviews, forums, and support pages. Look for case studies: a published redesign or study of a similar product with a measured result. Then look for the domain's standards, regulations, and safety studies that back or change the hazards and the product profile, and for studies on the open questions in the brief.
 
 - Open the source. Do not report a number that you saw only in a search result.
 - For each item: link, what it shows, why it does or does not fit these people.
@@ -160,7 +181,7 @@ pnpm design:walk <work>/plan.json --out <work>/try --only home   # one screen, s
   "schemes": ["light", "dark"], // dark is photographed at the main viewport only
   "localStorage": { "color-mode": "{scheme}" }, // for apps that keep their own setting
   "hideCss": ".devtools{display:none}",
-  "hooks": "./hooks.mjs", // optional: export async function setup(page, screenOrTask) for mocks
+  "hooks": "./hooks.mjs", // optional: export async function setup(page, entry) for mocks; entry is a screen, a task, or the login
   "login": {
     "path": "/auth",
     "steps": [
@@ -222,10 +243,10 @@ Write for the owner of the app, and not for designers. Pictures first, short sen
 ### At gate 2
 
 1. **In short**: what works, what stands most in people's way, and what we suggest. Three to five sentences.
-2. **Who and what for**: the brief in five lines, with the guesses marked, and the domain profile.
+2. **Who and what for**: the brief in five lines, with the guesses marked, the hazards, and the product profile with a proof picture for each rule.
 3. **What gets in the way**: verified findings in order of harm. Each has a picture or a place, who it hits, and the fix.
 4. **What must stay**: the good parts.
-5. **Directions**: today next to each proposal, the target flow of each top task, what each solves and costs, and the recommendation.
+5. **Directions**: today next to each proposal, the target flow of each top task, what each solves and costs, the trouble that the fresh first-timer and daily expert predict for it, and the recommendation.
 6. **How sure we are**: what was not covered, what was mocked, and how many findings the verifier dropped.
 
 End with the one question that the person has to answer.

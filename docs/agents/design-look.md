@@ -2,7 +2,7 @@
 
 Use this when the owner wants a new design, says that the app looks dull, old, or like every other app, or gives pictures of a design they like. It replaces steps 3 to 6 of `kaine-design-team` when only the look is in question, and joins them when the flows are reviewed too. When it is not clear whether they want a new look or a cleaner version of this one, ask that one question.
 
-**What may change:** color, type, shape, depth, density, pictures, motion, and the layout of a screen. **What stays:** the top tasks, every function, the words, the languages, access, and the smallest window. The rules about the _look_ in the theme's `DESIGN.md` are now open. List the ones that the new look breaks, and get a yes for them at the gate. All its other rules still win.
+**What may change:** color, type, shape, depth, density, pictures, motion, and the layout of a screen. **What stays:** the top tasks, every function, the words, the languages, access, the smallest window, and each rule of the product profile (`docs/ui/product-profile.md`, or the one in the brief). The rules about the _look_ in the theme's `DESIGN.md` are now open. List the ones that the new look breaks, and get a yes for them at the gate. All its other rules still win.
 
 ## 1. Know where to go
 
