@@ -43,7 +43,7 @@ Work in `.ai.local/design-team/<name>/`, which git ignores. Continue from what i
 4. **Review.** Send the reviewers at the same time, each with the contract, one role, the brief, and the pictures. They never see each other's findings or your opinion. Whole app: first-timer, daily expert, flow, visual, access. One flow: first-timer and flow, and the daily expert when people use it daily or the stakes are high. Without subagents, do the roles one after another, write each result down before the next, and say so in the report.
 5. **Verify.** Merge duplicates by root cause. Give each possible blocker or major to the verifier, who tries to disprove it. Drop what falls and count it. Rate severity yourself, with a reason, from the effect on the top tasks.
 6. **Direct.** Take the screen or flow where the findings hurt the top tasks most. Make two or three directions that differ in structure and priority. Another color alone is not a direction. Draw each one inside your running copy at real size, with real tokens and content, and also in the smallest window. Show the target flow of each top task that it touches, with its steps before and after. Name what it solves, what it costs, what gets worse, where each function of today went, and how it meets the product profile. Send a fresh first-timer and a fresh daily expert to the pictures of each direction, and put the trouble that they predict next to it. Recommend one. **Gate 2:** show the brief, the findings, and the directions, then stop until the owner chooses.
-7. **Build.** First write the profile that the owner accepted to `docs/ui/product-profile.md`, in the format of `design-team.md`. Then build one flow at a time with `kaine-build-ui`, the most important first. For each flow:
+7. **Build.** First write the profile that the owner accepted to `docs/ui/product-profile.md` and its proof screens to `docs/ui/product-profile.plan.json`, in the format of `design-team.md`. Then build one flow at a time with `kaine-build-ui`, the most important first. For each flow:
    - Run the walk for its screens and look at the pictures.
    - Let a fresh critic compare them with the direction. Stop after three rounds and keep the best one, which is not always the last. Then simplify the code.
    - Look at it in every language at the smallest window, and open each new menu and dialog. Unit tests can mock the texts, so only a picture shows a missing one or a cut label.
@@ -68,9 +68,9 @@ Work in `.ai.local/design-team/<name>/`, which git ignores. Continue from what i
 Answer each point for every changed screen with a picture or a `file:line`. A "no" goes back to step 7, or into the report as open.
 
 1. **Top tasks:** each is still reachable, the walk runs each target flow, and no flow has more steps than the direction promised.
-2. **States:** loading, empty, error with a safe retry, disabled, and content are each a screen in the plan, and hover and focus-visible are checked on each new control (STATE-1, STATE-2). A mock in `hooks.mjs` makes the loading and error states.
+2. **States:** loading, empty, error with a safe retry, disabled, and content are each a screen in the plan, and hover and focus-visible are checked on each new control (STATE-1, STATE-2). A mock in `hooks.mjs` makes the loading and error states, and `"showsLoading": true` marks the loading screen in the plan.
 3. **Missing data** says why it is missing.
-4. **Product profile:** the proof screen of each rule shows that the rule holds, or the rule is a deviation that the owner accepted.
+4. **Product profile:** the proof screen of each rule, walked from the tracked proof plan, shows that the rule holds, or the rule is a deviation that the owner accepted.
 5. **Risk:** the friction of each action matches its harm; a confirmation names the object and shows what changes; undo works where it is offered.
 6. **Context:** the person can always tell which object, account, or record they act on, and whether their work is saved.
 7. **Look:** one filled primary action per view (COLOR-4), tokens only, the density and type that the profile asks for, light and dark, the smallest window, and the longest language.

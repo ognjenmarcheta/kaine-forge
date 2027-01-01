@@ -31,14 +31,14 @@ A clinic, a trading desk, and a photo app need different screens, and the templa
 ```markdown
 **PROFILE-1. The chart header names the patient on every sub-view.**
 Reason: two patients with the same family name are open on one ward; an order for the wrong one harms both.
-Proof: `chart-orders-same-name` in `plan.json`.
+Proof: `chart-orders-same-name`.
 ```
 
 - **Rule:** one sentence that a reviewer can answer with yes or no on a picture.
 - **Reason:** the hazard or the table row, in the words of the brief.
-- **Proof:** a screen in `plan.json` whose content is made to break the rule: two records with the same name, a value that is pending, a record that is final, a number with many digits, a lost connection. A rule without a proof screen is a gap in the report.
+- **Proof:** a screen in the proof plan whose content is made to break the rule: two records with the same name, a value that is pending, a record that is final, a number with many digits, a lost connection. A rule without a proof screen is a gap in the report.
 
-The profile starts in `brief.md`. The owner may remove or change a rule at gate 2. Then write the accepted rules to `docs/ui/product-profile.md`, under a one-paragraph summary of the users and their context of use. That file is tracked: `docs/ui/guidelines.md` gives its rules the rank of MUST rules, and `kaine-build-ui` and `kaine-audit-ui` read it for every later change. Change it only with a new hazard, a new finding, or the owner's word.
+The profile starts in `brief.md`. The owner may remove or change a rule at gate 2. Then write the accepted rules to `docs/ui/product-profile.md`, under a one-paragraph summary of the users and their context of use. Write the proof screens to `docs/ui/product-profile.plan.json`, a walk plan of its own, with its hooks file beside it when a mock makes the content. Both files are tracked, so a fresh checkout has each rule and its proof: `pnpm design:walk docs/ui/product-profile.plan.json --out <folder outside the repo's tracked files>`. Copy the same screens into the working `plan.json`. The profile is tracked too: `docs/ui/guidelines.md` gives its rules the rank of MUST rules, and `kaine-build-ui` and `kaine-audit-ui` read it for every later change. Change it only with a new hazard, a new finding, or the owner's word.
 
 Go through each row of the table. When the brief shows the condition, write the rule into the profile.
 
@@ -194,7 +194,8 @@ pnpm design:walk <work>/plan.json --out <work>/try --only home   # one screen, s
     { "name": "task-new", "path": "/tasks", "steps": [["click", "button", "New task"]] },
     { "name": "sign-in", "path": "/auth", "signedOut": true },
     { "name": "first-day", "path": "/", "fresh": true }, // any extra key reaches hooks.setup
-    { "name": "deleted", "path": "/x", "isolated": true } // own browser storage: it changes data
+    { "name": "deleted", "path": "/x", "isolated": true }, // own browser storage: it changes data
+    { "name": "home-loading", "path": "/", "showsLoading": true } // a mock in hooks keeps the placeholders; the walk does not wait for them to go
   ],
   "tasks": [
     {
@@ -221,7 +222,7 @@ Targets: a role and its name (`"button", "Save"` or `"button", "/save/i"`), `"la
 - `facts.json`: controls and words on the first screen, length in screens, headings in order, unnamed controls, targets under 24px, sideways scroll, font sizes, console errors, and axe violations.
 - `task-<name>-NN.png` for each step, and `tasks.json` with presses, fields, and screens.
 
-A run waits for the page to stop changing (`settle` is the longest wait in ms) and for loading placeholders to go (`loading` is their CSS selector, when the app names them otherwise). A line with `STILL LOADING` is a picture of a skeleton: look why, and never judge or compare it. A run takes six pages at once with `"concurrency": 6`, and keeps earlier results when `--only` is used, except the row of a screen or task that it tried and could not capture. An `--only` part or a viewport name that matches nothing stops the run. `--schemes light` halves the desktop part. Do one run at a time: two at once slow the server, and pages are then photographed half loaded.
+A run waits for the page to stop changing (`settle` is the longest wait in ms) and for loading placeholders to go (`loading` is their CSS selector, when the app names them otherwise). A line with `STILL LOADING` is a picture of a skeleton that nobody asked for: look why, and never judge or compare it. A screen with `"showsLoading": true` is the loading state on purpose, is not marked, and is reviewed like any other state. A run takes six pages at once with `"concurrency": 6`, and keeps earlier results when `--only` is used, except the row of a screen or task that it tried and could not capture. An `--only` part or a viewport name that matches nothing stops the run. `--schemes light` halves the desktop part. Do one run at a time: two at once slow the server, and pages are then photographed half loaded.
 
 ### Reading it honestly
 

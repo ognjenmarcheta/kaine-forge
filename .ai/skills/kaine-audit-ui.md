@@ -20,7 +20,7 @@ The agent desk runs this skill on a lab screen as an **audit job** (ADR 0021): t
 4. **Walk the keyboard path**: Tab through the page, open and close each overlay, and use the arrow keys in composite widgets.
 5. **Check the states**: loading, empty, error, and content; a failed write; a pending submit.
 6. **Read against the checklist** in `docs/ui/quality-checklist.md`.
-7. **Check the product profile**, when `docs/ui/product-profile.md` exists: answer each rule for the screen with content made to break it, such as two records with the same name or a missing value.
+7. **Check the product profile**, when `docs/ui/product-profile.md` exists: answer each rule for the screen with content made to break it, such as two records with the same name or a missing value. When `docs/ui/product-profile.plan.json` exists, walk it with `pnpm design:walk` and an `--out` folder that git ignores, and look at the proof screens.
 
 ## Reference mode
 

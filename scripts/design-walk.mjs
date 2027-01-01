@@ -322,14 +322,15 @@ async function shoot({ screen, viewport, scheme }) {
     await hooks.setup?.(page, screen);
     await act(page, ["goto", screen.path]);
     await quiet(page);
-    await loaded(page);
+    // A screen that shows the loading state on purpose never loses its placeholders.
+    if (!screen.showsLoading) await loaded(page);
     if (screen.ready) await act(page, ["text", screen.ready]);
     for (const step of screen.steps ?? []) {
       await act(page, step);
       await quiet(page, 1500, 150);
     }
     if (screen.settle) await page.waitForTimeout(screen.settle);
-    const isLoaded = await loaded(page);
+    const isLoaded = screen.showsLoading || (await loaded(page));
     if (isLoaded) await quiet(page, 1500, 150);
     await page.screenshot({ path: join(out, `${id}.png`), animations: "disabled" });
     const facts = await page.evaluate(measure);

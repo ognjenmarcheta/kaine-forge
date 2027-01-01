@@ -44,7 +44,7 @@ People like pages that look familiar for their kind ([design-research.md](design
 - Before you move the menu, set its names in every language of the app and in the smallest window. The longest language decides.
 - With references: give a fresh critic the reference and your picture, and let them name the five biggest differences. Correct those that are not on purpose.
 
-**Gate, the look:** show today's screen and the three looks, each with its idea in one sentence, what it is best at, what it costs, and what gets worse. Recommend one. Then stop. "The colors of A with the layout of C" is a good answer: draw that mix before you go on.
+**Gate, the look:** show the brief with its hazards and its product profile, then today's screen and the three looks, each with its idea in one sentence, what it is best at, what it costs, and what gets worse. Recommend one. Then stop. The owner may change or remove a profile rule here, and the build uses the profile as the owner left it. "The colors of A with the layout of C" is a good answer: draw that mix before you go on.
 
 ## 4. Prove that it carries the app
 
