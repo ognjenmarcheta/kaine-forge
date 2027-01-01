@@ -202,7 +202,8 @@ overrides:
   "nanoid@3": "^3.3.18" # GHSA-28wg-ghj8-5hjv, GHSA-2v37-7h3g-55p8 via postcss and expo-router
   # GHSA-7wch-p9px-956x, GHSA-jc66-7q78-782g, GHSA-8hrf-8g6f-7xwp, GHSA-hqq3-7jhf-c5jx, GHSA-5x38-2vff-x55p,
   # GHSA-w4xr-hqv8-ch44, GHSA-6cv4-p8m7-4r25, GHSA-j8rw-jp99-435v, GHSA-6889-vf6x-f3g5 via expo>@expo/cli
-  node-forge: "^1.4.3"
+  # 1.5.0 also fixes CVE-2026-159083 and CVE-2026-159117, and covers the twelve CVEs fixed in 1.4.5 and 1.4.6.
+  node-forge: "^1.5.0"
   # Security floors from the 2026-09 audit (issue #258). All transitive dev
   # tooling; caret ranges so later patches flow and the major stays put.
   # Selector `pkg@N` keeps the floor inside the major the dependent expects.
@@ -218,14 +219,17 @@ overrides:
   # Remove both when expo-router drops query-string@7 (expo-router 58, Expo SDK 58).
   decode-uri-component: "^0.5.1"
   flatted: "^3.4.2" # GHSA-25h7-pfq9-p65f, GHSA-rf6f-7fwh-wjgh via @vitest/ui
-  "js-yaml@3": "^3.15.1" # GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj via @changesets/cli>@manypkg/get-packages
-  "js-yaml@4": "^4.3.2" # same advisories + GHSA-2883-xcg3-v3hh via @commitlint/load>cosmiconfig and @changesets/parse
+  # GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj via @changesets/cli>@manypkg/get-packages; 3.15.3 fixes CVE-2026-162278.
+  "js-yaml@3": "^3.15.3"
+  # Same advisories + GHSA-2883-xcg3-v3hh via @commitlint/load>cosmiconfig and @changesets/parse; 4.3.3 fixes CVE-2026-162278.
+  "js-yaml@4": "^4.3.3"
   postcss: "^8.5.18" # GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849 via vite and tailwindcss 3
   "rollup@4": "^4.59.0" # GHSA-mw96-cpmx-2vgc via vite-plugin-pwa>workbox-build
   # Trivy HIGH/CRITICAL in the API image. Selector `pkg@7` keeps the floor inside the
   # major the dependents expect.
   "cross-spawn@7": "^7.1.0" # CVE-2026-137199, CVE-2026-137198 (Windows command and argument injection)
-  "ws@7": "^7.5.14" # CVE-2026-140009; ws 8 is already on the fixed 8.23.0
+  "ws@7": "^7.5.16" # CVE-2026-140009, CVE-2026-162250, CVE-2026-162251
+  "ws@8": "^8.23.4" # CVE-2026-162250, CVE-2026-162251
   # Keep better-auth/expo peers on the Expo SDK 55 line (not random major peers).
   expo-constants: "~55.0.17"
   expo-linking: "~55.0.16" # same Expo SDK 55 line
