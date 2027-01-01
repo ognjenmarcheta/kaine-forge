@@ -11,6 +11,7 @@ Kaine Forge ships one default theme, **Byte Forge**, and one example custom them
 | See the default theme's look          | `DESIGN.md` (generated from `packages/theme`)   |
 | Look up a token or a rule's reason    | `DESIGN_SYSTEM.md`                              |
 | Add a 3D view                         | `docs/ui/3d.md`                                 |
+| Follow the product's own UI rules     | `docs/ui/product-profile.md`, when it exists    |
 
 ## Build a screen
 

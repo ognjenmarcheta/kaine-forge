@@ -38,6 +38,7 @@ Open the screen in light and dark, at 375px and at full width, in the default th
 - [ ] Charts have a title and the data as text (A11Y-7); numbers show units (DATA-3).
 - [ ] Motion stops under reduced motion (MOTION-3).
 - [ ] Product screens show real data only (DATA-1).
+- [ ] When `docs/ui/product-profile.md` exists, the screen meets each of its rules (PROFILE-n).
 
 ## When recreating a reference
 

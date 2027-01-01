@@ -15,6 +15,7 @@ Ship a screen that does its task, follows the active theme, and passes the UI ru
 1. `docs/ui/README.md`, then `docs/ui/guidelines.md` (rules by ID and the precedence rule).
 2. The active theme's `DESIGN.md` (`DESIGN.md` at the root for the default theme).
 3. `CONTEXT.md` for the names of domain concepts on the screen.
+4. `docs/ui/product-profile.md`, when it exists. Its rules are MUST rules for this product, cited as `PROFILE-n`.
 
 The agent desk can add a `@repo/ui` component as a **component job** (ADR 0021): it plans first, waits for the owner's approval, then writes only the component, its test, the package index, a lab specimen (`tooling/desk-ui/src/lab/specimens/`), and `DESIGN_SYSTEM.md`.
 
@@ -53,4 +54,4 @@ The agent desk runs this mode for a lab screen as a **screen job** (ADR 0021): t
 
 ## Report
 
-List the components used, any new component, the strings added, the checks run with their results, and the deviations with rule IDs.
+List the components used, any new component, the strings added, the checks run with their results, the profile rules that the screen touches and how it meets each, and the deviations with rule IDs.
