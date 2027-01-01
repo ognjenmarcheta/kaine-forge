@@ -1,14 +1,51 @@
 # Design Team
 
-The roles, the walk, and the report that `kaine-design-team` uses. The research behind them is in [`design-research.md`](design-research.md).
+The brief, the domain profile, the roles, the walk, and the report that `kaine-design-team` uses. The research behind them is in [`design-research.md`](design-research.md).
+
+## The brief
+
+Every reviewer judges against `brief.md`. Write at most two pages, in this order:
+
+1. **Business:** what the software is for, who pays, and what success means, in numbers when the owner has them.
+2. **Users:** one to three kinds. For each: what they know of the domain and of software, how often and how long they use it, and the context of use: place, device, light, noise, interruptions, a shared screen, hurry.
+3. **Top tasks:** five to eight, ranked by frequency times importance. Write each as a story in the users' words, with the situation and the sign that it is done:
+
+   `As a <user>, when <situation>, I want to <goal>, so that <outcome>. Done when <what they see>.`
+
+4. **Stakes:** what a wrong action costs (money, health, law, data, trust, time), which actions cannot be undone, and which mistakes are likely: a wrong object, a wrong number, a missed warning.
+5. **Domain profile:** the rules from the table below that apply, each with its reason from points 2 to 4.
+6. **Words:** the users' own words, and the things that have two names.
+7. **Decisions that stand**, and **guesses**, each marked.
+
+For a new product, the owner's idea is the only source. Expect more guesses, and ask about the users and the stakes at gate 1.
+
+## The domain profile
+
+A clinic, a trading desk, and a photo app need different screens, and the template defaults fit none of them fully. Go through each row. When the brief shows the condition, write the rule into the profile with its reason. Reviewers, the critic, and the self-audit check each rule.
+
+| When the brief shows                                                                                   | The profile adds                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Daily expert use, for hours                                                                            | Dense screens: compact tables and key-value grids in place of cards, through a compact theme and not per-screen overrides. A keyboard path for each top task, shortcuts for the most frequent ones, and a command palette (Ctrl/Cmd+K). No wizard for a daily task.        |
+| Occasional or first-time use                                                                           | Fewer choices on each screen, good defaults, help beside the step that needs it, and plain words.                                                                                                                                                                          |
+| Work on one object at a time, where a wrong object does harm (a patient, a customer account, a server) | A header on every sub-view that names the object with the facts that tell it apart from a similar one, and its critical warnings. Changing the object is a clear act and never a side effect.                                                                              |
+| Records that become binding (signed, submitted, posted, published)                                     | A visible difference between draft and final. A final record is read-only. A change is an amendment with its author, time, and reason, and the original stays readable.                                                                                                    |
+| Actions that cannot be undone, or that override a safety warning                                       | Friction in proportion to harm: undo for the common case; a confirmation that names the object and shows what changes for a serious case; a typed reason or the re-entry of an identifying fact for the worst case. Keep confirmations rare, or people click through them. |
+| Missing data that can be read as normal (a result, a balance, a reading)                               | An explicit state for each kind of gap: "Pending", "Not recorded", "Not applicable", "Could not load". Never a blank, a zero, or a dash that reads as a value.                                                                                                             |
+| Long input, or an unreliable network                                                                   | Autosave with a visible save state: "Saved", "Saving…", "Offline – kept on this device". Input survives navigation, errors, and a lost connection.                                                                                                                         |
+| A shared screen, or private data                                                                       | A quick lock or privacy screen by shortcut, and no private data in page titles, notifications, or previews.                                                                                                                                                                |
+| Codes, doses, amounts, or IDs that people read or type                                                 | Tabular figures (TYPE-3), a font that tells 1, l, I and 0, O apart, units always shown (DATA-3), and no rounding that changes the meaning.                                                                                                                                 |
+| Colors that carry meaning in the domain (triage, lab flags, market up and down)                        | Those hues keep only that meaning in the whole app, and never carry it alone (COLOR-2).                                                                                                                                                                                    |
+| Bright, dim, or moving surroundings                                                                    | Content text at `text-body` or larger, 7:1 contrast for critical values (WCAG 2.2 SC 1.4.6), and 44px targets.                                                                                                                                                             |
+
+Examples: a patient chart in a clinic meets almost every row. A home-budget app meets the rows for occasional use, private data, and amounts. A developer tool meets the rows for daily expert use and long input.
 
 ## The team
 
-Build each prompt from three parts: the contract, one role, and the facts (paths of `brief.md`, `before/`, `facts.json`, `tasks.json`, the repo, `docs/ui/guidelines.md`, the known gaps). Leave out your own opinion of the app: a reviewer who gets it tends to return it.
+Build each prompt from three parts: the contract, one role, and the facts (paths of `brief.md`, `flows.md`, `before/`, `facts.json`, `tasks.json`, the repo, `docs/ui/guidelines.md`, the known gaps). Leave out your own opinion of the app: a reviewer who gets it tends to return it.
 
 ### Contract, for everyone
 
-- Read `brief.md` first. Judge for these people and these top tasks.
+- Read `brief.md` first. Judge for these people, their context of use, these top tasks, and the domain profile.
 - Look at the pictures themselves, sheets first and then single screens. Use `facts.json` to check, and the code to explain.
 - Change no file outside your own report. Do not start, stop, or sign in to the person's own instance.
 - One finding per problem, in this form:
@@ -37,11 +74,21 @@ AI finishes tasks more often and more directly than people do, and so it overloo
 4. List each word that needs explaining, and each thing that has two names.
 5. Look at the first use: what has the app done for them after one minute?
 
+### Daily expert
+
+You know the domain well, you know this app, and you use it every day. You are fast, often interrupted, and under pressure. Judge against the domain profile.
+
+1. For each top task: presses, fields, and screens from `tasks.json`, and the keyboard path. Where does the app slow an expert down?
+2. Density: does each screen show what the person needs to decide, without opening things one by one?
+3. Risk: where could a person act on the wrong object, miss a warning, read a missing value as normal, or change a final record?
+4. Friction: which serious actions have too little, and which harmless ones have too much?
+5. Interruption: leave each top task in the middle. What is kept, and can the person tell where they were?
+
 ### Flow designer
 
 You own the structure: what is on which page, in which order, and what can go.
 
-1. For each top task: steps, decisions, and things to remember. Which steps does the app need and the person not?
+1. For each top task in `flows.md`: steps, decisions, and things to remember, against its user story. Which steps does the app need and the person not?
 2. For each main screen: the one job, the one main action, and what competes with it. Count what is at the same visual level.
 3. Navigation: can a person predict what is behind each entry? What belongs together and is apart? What do few people need and everyone sees?
 4. The same thing done in two ways in two places. This is the kind of problem that AI reviews miss most, so compare the screens with each other, and not one after another.
@@ -71,7 +118,7 @@ Cite the rule ID from `docs/ui/guidelines.md` or the section of `DESIGN_SYSTEM.m
 
 ### Researcher
 
-For each top task, find how two or three strong products solve it, direct competitors first, and what people praise and complain about. Then look for studies on the open questions in the brief.
+For each top task, find how two or three strong products solve it, direct competitors first, and what people praise and complain about in reviews, forums, and support pages. Look for case studies: a published redesign or study of a similar product with a measured result. Then look for the domain's standards, regulations, and safety studies that back or change the domain profile, and for studies on the open questions in the brief.
 
 - Open the source. Do not report a number that you saw only in a search result.
 - For each item: link, what it shows, why it does or does not fit these people.
@@ -175,10 +222,10 @@ Write for the owner of the app, and not for designers. Pictures first, short sen
 ### At gate 2
 
 1. **In short**: what works, what stands most in people's way, and what we suggest. Three to five sentences.
-2. **Who and what for**: the brief in five lines, with the guesses marked.
+2. **Who and what for**: the brief in five lines, with the guesses marked, and the domain profile.
 3. **What gets in the way**: verified findings in order of harm. Each has a picture or a place, who it hits, and the fix.
 4. **What must stay**: the good parts.
-5. **Directions**: today next to each proposal, what each solves and costs, and the recommendation.
+5. **Directions**: today next to each proposal, the target flow of each top task, what each solves and costs, and the recommendation.
 6. **How sure we are**: what was not covered, what was mocked, and how many findings the verifier dropped.
 
 End with the one question that the person has to answer.
