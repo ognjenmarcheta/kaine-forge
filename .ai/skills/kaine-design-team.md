@@ -18,7 +18,7 @@ Choose the path:
 
 ## Goal and non-goals
 
-- Change nothing in the app before the owner has passed both gates: the brief (step 1) and the direction (step 6).
+- Keep nothing that changes the app before the owner has passed both gates: the brief (step 1) and the direction (step 6). A drawing for step 6 lives in your copy only: photograph it, save it as a patch in `<work>/directions/`, and revert it.
 - Do not commit, push, or open a PR unless the owner asks. `kaine-open-pr` owns that.
 - Do not claim that a result is "proven easy to learn". This process finds obvious problems and predicts trouble; only people from the audience can prove it.
 - For the intent of a plan or a diff use `kaine-design-review` instead, and for a check against the rules alone use `kaine-audit-ui`.
@@ -42,14 +42,14 @@ Work in `.ai.local/design-team/<name>/`, which git ignores. Continue from what i
 3. **Research.** Send the researcher. Done when each top task has one or two patterns from strong products and, where one exists, a case study with a measured result, each with a link and the reason it fits these users; and when each profile rule that is not common practice has a source.
 4. **Review.** Send the reviewers at the same time, each with the contract, one role, the brief, and the pictures. They never see each other's findings or your opinion. Whole app: first-timer, daily expert, flow, visual, access. One flow: first-timer and flow, and the daily expert when people use it daily or the stakes are high. Without subagents, do the roles one after another, write each result down before the next, and say so in the report.
 5. **Verify.** Merge duplicates by root cause. Give each possible blocker or major to the verifier, who tries to disprove it. Drop what falls and count it. Rate severity yourself, with a reason, from the effect on the top tasks.
-6. **Direct.** Take the screen or flow where the findings hurt the top tasks most. Make two or three directions that differ in structure and priority. Another color alone is not a direction. Draw each one inside the running copy at real size, with real tokens and content, and also in the smallest window. Show the target flow of each top task that it touches, with its steps before and after. Name what it solves, what it costs, what gets worse, where each function of today went, and how it meets the product profile. Send a fresh first-timer and a fresh daily expert to the pictures of each direction, and put the trouble that they predict next to it. Recommend one. **Gate 2:** show the brief, the findings, and the directions, then stop until the owner chooses.
+6. **Direct.** Take the screen or flow where the findings hurt the top tasks most. Make two or three directions that differ in structure and priority. Another color alone is not a direction. Draw each one inside your running copy at real size, with real tokens and content, and also in the smallest window. Show the target flow of each top task that it touches, with its steps before and after. Name what it solves, what it costs, what gets worse, where each function of today went, and how it meets the product profile. Send a fresh first-timer and a fresh daily expert to the pictures of each direction, and put the trouble that they predict next to it. Recommend one. **Gate 2:** show the brief, the findings, and the directions, then stop until the owner chooses.
 7. **Build.** First write the profile that the owner accepted to `docs/ui/product-profile.md`, in the format of `design-team.md`. Then build one flow at a time with `kaine-build-ui`, the most important first. For each flow:
    - Run the walk for its screens and look at the pictures.
    - Let a fresh critic compare them with the direction. Stop after three rounds and keep the best one, which is not always the last. Then simplify the code.
    - Look at it in every language at the smallest window, and open each new menu and dialog. Unit tests can mock the texts, so only a picture shows a missing one or a cut label.
    - When a page shows what AI found as fact, give the person a way there to correct its words, its day, and its person.
    - Run `kaine-audit-ui` on the changed screens, then answer **Before you finish**.
-8. **Prove.** Run the unchanged plan into `after/`; for a new product, run the plan that grew in step 7. Send a new first-timer who has seen neither the old app nor the direction. Report with the template, including what got worse, and add the test script for five people.
+8. **Prove.** Run the plan into `after/` with the same screens, states, content, windows, and task goals. Where the direction changed a flow, give that task the steps of the new path, and name each changed task in the report. For a new product, run the plan that grew in step 7. Send a new first-timer who has seen neither the old app nor the direction. Report with the template, including what got worse, and add the test script for five people.
 
 ## Never do
 
@@ -91,4 +91,4 @@ pnpm ui:check                                                     # themes, styl
 
 ## Headless runs (Agent Desk)
 
-When the prompt supplies a result schema, fill the schema and ask no questions. Run steps 1 to 6 only, without the reviewers of the directions. Put the recommended direction and each open guess in the schema's closest field as findings for the owner. Do not change the app, print a banner, or add text outside the schema.
+When the prompt supplies a result schema, fill the schema and ask no questions. Run steps 1 to 6 only, without the reviewers of the directions. Draw the directions as pages in `<work>/looks/` (`docs/agents/design-look.md` §3), and not inside the app. Put the recommended direction and each open guess in the schema's closest field as findings for the owner. Do not change the app, print a banner, or add text outside the schema.

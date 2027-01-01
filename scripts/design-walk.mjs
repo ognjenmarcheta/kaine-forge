@@ -13,6 +13,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
+import { leftLogin, mergeRows, planJobs, selectByName } from "./design-walk.util.mjs";
+
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
@@ -47,7 +49,7 @@ const VIEWPORTS = plan.viewports ?? { desktop: [1440, 900], phone: [390, 844] };
 const SCHEMES = values.schemes?.split(",") ?? plan.schemes ?? ["light"];
 const settleMax = plan.settle ?? 3000;
 /** Resolves when nothing in the page has changed for a moment, or after the longest wait. */
-const quiet = (page, max = settleMax, still = 300) =>
+const quietOnce = (page, max, still) =>
   page.evaluate(
     ([max, still]) =>
       new Promise((done) => {
@@ -66,6 +68,13 @@ const quiet = (page, max = settleMax, still = 300) =>
       }),
     [max, still]
   );
+// A step can start a navigation that replaces the document during the wait. The evaluation then
+// rejects, although the step worked, so wait for the new document and watch that one.
+const quiet = (page, max = settleMax, still = 300) =>
+  quietOnce(page, max, still).catch(async () => {
+    await page.waitForLoadState("load");
+    await quietOnce(page, max, still);
+  });
 const LOADING = plan.loading ?? '[data-slot="skeleton"],[class*="skeleton" i],[class*="spinner" i]';
 /** False when the page is still empty or shows loading placeholders after the longest wait. */
 const loaded = (page) =>
@@ -75,7 +84,15 @@ const loaded = (page) =>
         document.body?.innerText.trim() &&
         ![...document.querySelectorAll(loading)].some((el) => {
           const b = el.getBoundingClientRect();
-          return b.width > 1 && b.height > 1 && b.top < innerHeight;
+          const style = getComputedStyle(el);
+          return (
+            b.width > 1 &&
+            b.height > 1 &&
+            b.top < innerHeight &&
+            b.bottom > 0 &&
+            style.visibility !== "hidden" &&
+            style.opacity !== "0"
+          );
         }),
       LOADING,
       { timeout: 6000 }
@@ -85,7 +102,7 @@ const loaded = (page) =>
       () => false
     );
 const only = values.only?.split(",");
-const wanted = (name) => !only || only.some((part) => name.includes(part));
+const wanted = selectByName(plan, only);
 const ACTIONS = new Set([
   "click",
   "fill",
@@ -147,6 +164,7 @@ function measure() {
       el.getAttribute("aria-label") ||
       el.labels?.[0]?.innerText ||
       el.innerText ||
+      (el.matches("input[type=submit],input[type=button],input[type=reset]") && el.value) ||
       el.title ||
       el.placeholder ||
       ""
@@ -274,21 +292,13 @@ if (plan.login) {
   await hooks.setup?.(page, plan.login);
   await act(page, ["goto", plan.login.path]);
   for (const step of plan.login.steps) await act(page, step);
-  await page.waitForURL((url) => !url.pathname.startsWith(plan.login.path), { timeout: 20000 });
+  await page.waitForURL(leftLogin(plan.login.path, plan.baseURL), { timeout: 20000 });
   storageState = await context.storageState();
   await context.close();
 }
 
 const results = [];
-const jobs = [];
-if (!values["skip-screens"])
-  for (const screen of plan.screens ?? []) {
-    if (!wanted(screen.name)) continue;
-    for (const viewport of screen.viewports ?? Object.keys(VIEWPORTS))
-      for (const scheme of screen.schemes ??
-        (viewport === Object.keys(VIEWPORTS)[0] ? SCHEMES : SCHEMES.slice(0, 1)))
-        jobs.push({ screen, viewport, scheme });
-  }
+const jobs = values["skip-screens"] ? [] : planJobs(plan.screens ?? [], VIEWPORTS, SCHEMES, wanted);
 
 // Screens of one kind share a context, so the browser cache makes them fast. A screen that
 // changes data asks for its own with "isolated": true.
@@ -370,18 +380,25 @@ async function runTask(task) {
         path: join(out, `task-${task.name}-${String(n++).padStart(2, "0")}.png`),
         animations: "disabled"
       });
+    const see = async () =>
+      seen.add(
+        new URL(page.url()).pathname + (await page.locator("[role=dialog]:visible").count())
+      );
+    await see();
     await picture();
     for (const step of task.steps) {
       await act(page, step);
       if (["click", "press", "select"].includes(step[0])) cost.presses += 1;
       if (step[0] === "fill") cost.typed += 1;
       await quiet(page, 1500, 200);
-      seen.add(
-        new URL(page.url()).pathname + (await page.locator("[role=dialog]:visible").count())
-      );
+      await see();
       await picture();
     }
-    if (task.done) await act(page, ["text", task.done]);
+    if (task.done) {
+      await act(page, ["text", task.done]);
+      // The words can arrive after the last quiet wait, so the last picture shows the result.
+      await picture();
+    }
     cost.done = true;
   } catch (error) {
     cost.stoppedAt = String(error).split("\n")[0];
@@ -404,22 +421,23 @@ await Promise.all(
 );
 
 results.sort((a, b) => a.id.localeCompare(b.id));
-if (results.length) {
-  // A partial run (--only) updates its own screens and keeps the facts of the others.
-  const factsPath = join(out, "facts.json");
-  const fresh = new Set(results.map((r) => r.id));
-  const kept =
-    only && existsSync(factsPath)
-      ? JSON.parse(readFileSync(factsPath, "utf8")).filter((r) => !fresh.has(r.id))
-      : [];
+/** Writes the rows of this run, and in a partial run (--only) keeps the rows it did not attempt. */
+function writeRows(file, fresh, attempted, key) {
+  const path = join(out, file);
+  const previous = only && existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
   writeFileSync(
-    factsPath,
-    JSON.stringify(
-      [...kept, ...results].sort((a, b) => a.id.localeCompare(b.id)),
-      null,
-      1
-    )
+    path,
+    JSON.stringify(mergeRows(previous, fresh, attempted, Boolean(only), key), null, 1)
   );
+}
+if (jobs.length)
+  writeRows(
+    "facts.json",
+    results,
+    jobs.map((job) => `${job.screen.name}.${job.viewport}.${job.scheme}`),
+    "id"
+  );
+if (results.length) {
   // One picture of many screens, so a reviewer can see the whole app at once.
   if (!only)
     for (const viewport of Object.keys(VIEWPORTS))
@@ -448,8 +466,13 @@ if (results.length) {
         }
       }
 }
-if (taskResults.length)
-  writeFileSync(join(out, "tasks.json"), JSON.stringify(taskResults, null, 1));
+if (tasks.length)
+  writeRows(
+    "tasks.json",
+    taskResults,
+    tasks.map((task) => task.name),
+    "task"
+  );
 await browser.close();
 
 for (const r of results) {

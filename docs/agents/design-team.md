@@ -165,7 +165,7 @@ You get the chosen direction, the findings to close, and the new pictures. You d
 
 ## The walk: pictures, facts, and task runs
 
-`pnpm design:walk` photographs every screen and state, measures each one, and replays tasks step by step. It uses the Playwright and axe-core of `apps/e2e`; install the browser once with `pnpm --filter @repo/e2e exec playwright install chromium`. Write one `plan.json` in the working folder and reuse it unchanged for the "after" run.
+`pnpm design:walk` photographs every screen and state, measures each one, and replays tasks step by step. It uses the Playwright and axe-core of `apps/e2e`; install the browser once with `pnpm --filter @repo/e2e exec playwright install chromium`. Write one `plan.json` in the working folder and reuse it for the "after" run with the same screens, states, content, viewports, and task goals. Where the redesign changed a flow, give that task the steps of the new path: the old steps stop at a control that is gone, and their counts cannot change.
 
 ```bash
 pnpm design:walk <work>/plan.json --out <work>/before
@@ -221,7 +221,7 @@ Targets: a role and its name (`"button", "Save"` or `"button", "/save/i"`), `"la
 - `facts.json`: controls and words on the first screen, length in screens, headings in order, unnamed controls, targets under 24px, sideways scroll, font sizes, console errors, and axe violations.
 - `task-<name>-NN.png` for each step, and `tasks.json` with presses, fields, and screens.
 
-A run waits for the page to stop changing (`settle` is the longest wait in ms) and for loading placeholders to go (`loading` is their CSS selector, when the app names them otherwise). A line with `STILL LOADING` is a picture of a skeleton: look why, and never judge or compare it. A run takes six pages at once with `"concurrency": 6`, and keeps earlier results when `--only` is used. `--schemes light` halves the desktop part. Do one run at a time: two at once slow the server, and pages are then photographed half loaded.
+A run waits for the page to stop changing (`settle` is the longest wait in ms) and for loading placeholders to go (`loading` is their CSS selector, when the app names them otherwise). A line with `STILL LOADING` is a picture of a skeleton: look why, and never judge or compare it. A run takes six pages at once with `"concurrency": 6`, and keeps earlier results when `--only` is used, except the row of a screen or task that it tried and could not capture. An `--only` part or a viewport name that matches nothing stops the run. `--schemes light` halves the desktop part. Do one run at a time: two at once slow the server, and pages are then photographed half loaded.
 
 ### Reading it honestly
 
@@ -256,7 +256,7 @@ End with the one question that the person has to answer.
 | Top task | Before: presses, fields, screens | After | Trouble spots left |
 | -------- | -------------------------------- | ----- | ------------------ |
 
-Then: findings closed and open, what got worse, checks run with their results, and the test script. Fewer presses are not better by themselves: a clear extra step beats a hidden shortcut.
+Then: findings closed and open, what got worse, checks run with their results, and the test script. Mark each task whose steps changed for the new flow. Fewer presses are not better by themselves: a clear extra step beats a hidden shortcut.
 
 ### Test with five people
 
